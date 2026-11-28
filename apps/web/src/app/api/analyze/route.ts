@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { analyseClause, AiNotConfiguredError, redact } from '@/lib/ai';
 import { findReferences } from '@/lib/references';
-import { getDocument, getSession, updateSession } from '@/lib/store';
+import { getDocument, getSession, putDocument, updateSession } from '@/lib/store';
 
 export const runtime = 'nodejs';
 
@@ -28,6 +28,13 @@ export async function POST(request: Request) {
     updateSession(reviewId, { status: 'analyzing', selectedClauseId: clauseId });
     const references = await findReferences(redactText ? redact(clause.text) : clause.text);
     const finding = await analyseClause({ document, clause, redactText, references });
+    const severityRank = { low: 1, medium: 2, high: 3, critical: 4 } as const;
+    const clauses = document.clauses.map((item) =>
+      item.id === clauseId && (!item.riskLevel || severityRank[finding.severity] > severityRank[item.riskLevel])
+        ? { ...item, riskLevel: finding.severity }
+        : item,
+    );
+    putDocument({ ...document, clauses });
     const current = getSession(reviewId)!;
     const findings = [...current.findings.filter((f) => f.clauseId !== clauseId), finding];
     const next = updateSession(reviewId, { status: 'complete', findings, selectedClauseId: clauseId });

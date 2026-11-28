@@ -24,7 +24,7 @@ async function pageText(): Promise<string> {
   return String(injected[0]?.result ?? '').trim();
 }
 
-export async function liveScan(pageLabel: string, onProgress: Progress, signal: AbortSignal): Promise<ClauseFinding[]> {
+export async function liveScan(contextId: string, pageLabel: string, onProgress: Progress, signal: AbortSignal, redactText = false): Promise<ClauseFinding[]> {
   onProgress(8);
   const text = await pageText();
   if (text.length < 80) throw new ScanUnsupportedError();
@@ -54,7 +54,7 @@ export async function liveScan(pageLabel: string, onProgress: Progress, signal: 
       method: 'POST',
       signal,
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ reviewId, clauseId: clauses[index].id, redactText: false }),
+      body: JSON.stringify({ reviewId, clauseId: clauses[index].id, redactText }),
     });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok || !payload?.finding) {
@@ -62,6 +62,18 @@ export async function liveScan(pageLabel: string, onProgress: Progress, signal: 
     }
     findings.push(payload.finding as ClauseFinding);
   }
+  onProgress(96);
+  const handoff = await fetch(`${base}/api/handoff`, {
+    method: 'POST',
+    signal,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ contextId, findings, documentName: `${pageLabel} page` }),
+  });
+  if (!handoff.ok) throw new Error('The web workspace could not receive the findings. Try again.');
   onProgress(100);
   return findings;
+}
+
+export async function clearScan(contextId: string, signal: AbortSignal): Promise<void> {
+  await fetch(`${getWebBaseUrl()}/api/review?id=${encodeURIComponent(contextId)}`, { method: 'DELETE', signal });
 }

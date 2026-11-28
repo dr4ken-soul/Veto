@@ -22,6 +22,10 @@ cp apps/web/.env.example apps/web/.env
 npm run dev
 ```
 
+## Who it is for
+
+Freelancers and contractors signing client agreements, founders reviewing vendor and partnership contracts, and small teams without fast legal support. Current alternatives are manual reading, ad hoc chat prompting, expensive legal review and heavy CLM tools. Veto wins by arguing both sides, grounding every finding in the contract text and working where the document is open.
+
 ## Live AI
 
 Veto uses Groq by default through its OpenAI-compatible endpoint.

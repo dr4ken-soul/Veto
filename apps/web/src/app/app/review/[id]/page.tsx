@@ -113,8 +113,9 @@ export default function ReviewWorkspacePage() {
     node.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
   }, [highlight]);
 
-  const runAnalysis = useCallback(async () => {
-    if (!reviewId || !selectedClauseId) return;
+  const runAnalysis = useCallback(async (clauseIdArg?: string) => {
+    const targetClauseId = clauseIdArg ?? selectedClauseId;
+    if (!reviewId || !targetClauseId) return;
     const sequence = analysisSequence.current + 1;
     analysisSequence.current = sequence;
     setMode('analyzing');
@@ -128,8 +129,10 @@ export default function ReviewWorkspacePage() {
         method: 'POST',
         signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ reviewId, clauseId: selectedClauseId, redactText: redact }),
+        body: JSON.stringify({ reviewId, clauseId: targetClauseId, redactText: redact }),
       });
+      await new Promise((resolve) => setTimeout(resolve, 900));
+      if (controller.signal.aborted) return;
       const payload = await response.json().catch(() => ({}));
       if (sequence !== analysisSequence.current) return;
       if (response.status === 404) {
@@ -173,6 +176,7 @@ export default function ReviewWorkspacePage() {
   function handleSelectClause(clauseId: string) {
     analysisSequence.current += 1;
     setSelectedClauseId(clauseId);
+    void runAnalysis(clauseId);
     setMode('idle');
     setError(null);
     setNotice('');
@@ -247,8 +251,14 @@ export default function ReviewWorkspacePage() {
             <p className="font-mono-data mt-3 break-all text-[11px] text-[var(--text-dim)]">
               {documentData?.name} · {reviewId}
             </p>
+            <p className="mt-2 max-w-xl text-xs leading-5 text-[var(--text-dim)]">
+              Contracts are processed in memory and are not stored by default. Clause text is sent to the configured AI and reference providers only when you run a stress test.
+            </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
+            <button type="button" className="btn-primary px-4 py-2 text-[13px]" onClick={() => void runAnalysis()} disabled={!selectedClauseId || mode === 'analyzing'}>
+              Run stress test
+            </button>
             <span role="status" className="font-mono-data rounded-full border border-[var(--border)] bg-[var(--bg-soft)] px-3 py-1 text-[11px] text-[var(--text)]">
               {effectiveMode}
             </span>

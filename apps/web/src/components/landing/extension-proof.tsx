@@ -89,13 +89,14 @@ export default function ExtensionProof() {
               id="extension-panel"
               role="tabpanel"
               aria-labelledby={`extension-tab-${active}`}
-              className="state-fade mt-5 ml-auto min-w-0 max-w-[420px] rounded-2xl border border-white/10 bg-[#121720] p-5"
+              className="state-fade mt-5 ml-auto min-w-0 max-w-[420px] overflow-hidden rounded-2xl border border-white/10 bg-[#121720]"
             >
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center justify-between gap-2 border-b border-white/10 p-4">
                 <h3 className="text-[15px] font-medium text-[var(--text)]">{selected.name}</h3>
                 <span className="font-mono-data text-[11px] text-[var(--accent-text)]">0{active + 1}</span>
               </div>
-              <p className="mt-2 text-[13px] leading-6 text-[var(--text-muted)]">{selected.body}</p>
+              <div className="p-4">
+              <p className="text-[13px] leading-6 text-[var(--text-muted)]">{selected.body}</p>
 
               {selected.extra === 'entry' ? <div className="mt-4"><MockButton>Scan this contract</MockButton></div> : null}
               {selected.extra === 'scanning' ? (
@@ -103,14 +104,35 @@ export default function ExtensionProof() {
                   <div className="scan-line h-full w-1/3 bg-[var(--accent)] opacity-60" />
                 </div>
               ) : null}
-              {selected.extra === 'findings' ? <div className="mt-4"><a href="/app?demo=sample" className="btn-secondary px-4 py-2 text-xs">Open in Veto</a></div> : null}
+              {selected.extra === 'findings' ? (
+                <div className="mt-4 space-y-2">
+                  {[
+                    { clause: 'Clause 4.2 · Residuals', severity: 'High risk', confidence: '0.82' },
+                    { clause: 'Clause 2.1 · Term', severity: 'Medium risk', confidence: '0.71' },
+                  ].map((item) => (
+                    <div key={item.clause} className="rounded-lg border border-white/10 p-3 hover:bg-white/[0.03]">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-[12px] text-[var(--text)]">{item.clause}</span>
+                        <span className="font-mono-data text-[10px] text-[var(--warning)]">{item.severity}</span>
+                      </div>
+                      <span className="font-mono-data mt-1 block text-[10px] text-[var(--text-dim)]">Confidence {item.confidence}</span>
+                    </div>
+                  ))}
+                  <a href="/app?demo=sample" className="btn-secondary mt-3 px-4 py-2 text-xs">Open in Veto</a>
+                </div>
+              ) : null}
               {selected.extra === 'detail' ? (
                 <div className="mt-4 space-y-2 border-t border-[var(--border)] pt-3 text-[12px] leading-5 text-[var(--text-muted)]">
                   <p><span className="text-[var(--info)]">Your position:</span> the scope of use is narrow.</p>
                   <p><span className="text-[var(--warning)]">Counterparty lens:</span> residuals stay available.</p>
                   <p><span className="text-[var(--accent-text)]">Synthesis:</span> test the permission.</p>
+                  <p className="font-mono-data border-t border-white/10 pt-2 text-[10px] uppercase tracking-[0.14em] text-[var(--text-dim)]">
+                    Provenance · Clause 4.2 source span
+                  </p>
+                  <a href="/app?demo=sample" className="btn-secondary mt-3 px-4 py-2 text-xs">Open in Veto</a>
                 </div>
               ) : null}
+              </div>
             </div>
           </div>
         </div>

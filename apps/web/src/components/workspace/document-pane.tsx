@@ -42,7 +42,7 @@ function ClauseBody({
       <mark
         id="active-source-span"
         title={highlight.label}
-        className="source-span-flash rounded-sm bg-[var(--accent-soft)] px-1 text-[var(--text)] outline outline-1 outline-[var(--accent)]"
+        className="source-span-flash rounded-sm px-1 text-[var(--text)]"
       >
         {clause.text.slice(from, to)}
       </mark>

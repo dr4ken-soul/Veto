@@ -60,7 +60,7 @@ export default defineContentScript({
     button.title = 'Demo: open the Veto side panel';
     button.setAttribute(
       'aria-label',
-      'Demo: Review in Veto. Opens a mocked Veto scan in the side panel. No contract text is sent.',
+      'Demo: Review in Veto. Opens a mocked Veto scan in the side panel. Contract text is sent only when you run a scan.',
     );
     button.setAttribute('aria-describedby', NOTE_ID);
     button.style.cssText = [

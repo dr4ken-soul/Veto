@@ -46,7 +46,20 @@ export default function DashboardPage() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get('demo') === 'sample') void startSample();
+    const context = params.get('context');
+    if (context) {
+      fetch(`/api/handoff?contextId=${encodeURIComponent(context)}`)
+        .then(async (response) => {
+          if (!response.ok) throw new Error('handoff unavailable');
+          return response.json();
+        })
+        .then((payload) => {
+          if (payload?.document?.id) router.push(`/app/review/${encodeURIComponent(payload.document.id)}`);
+        })
+        .catch(() => setNotice('Extension handoff unavailable. Load a sample contract or paste text instead.'));
+    } else if (params.get('demo') === 'sample') {
+      void startSample();
+    }
     if (params.get('cleared') === '1') setNotice('Session cleared. Contracts are not stored.');
     // This runs once on mount. startSample has its own one-shot guard.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -127,9 +140,18 @@ export default function DashboardPage() {
           <a href="/" className="font-display rounded-md text-[22px] font-semibold tracking-[-0.04em]">
             Veto
           </a>
-          <span className="font-mono-data text-[11px] uppercase tracking-[0.18em] text-[var(--text-dim)]">
-            Dashboard
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="font-mono-data text-[11px] uppercase tracking-[0.18em] text-[var(--text-dim)]">
+              Dashboard
+            </span>
+            <span className="font-mono-data inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1 text-[10px] uppercase tracking-[0.14em] text-[var(--info)]">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--info)]" />
+              Privacy first
+            </span>
+            <a href="/app" className="btn-primary px-4 py-2 text-[13px]">
+              New review
+            </a>
+          </div>
         </div>
       </header>
 

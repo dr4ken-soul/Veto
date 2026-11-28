@@ -168,6 +168,16 @@ body {
   font-size: 11px;
 }
 
+.redact-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--veto-text-muted);
+}
+
 .button-row {
   display: flex;
   flex-wrap: wrap;

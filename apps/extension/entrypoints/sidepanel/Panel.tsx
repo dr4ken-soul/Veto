@@ -9,7 +9,7 @@ import {
   MSG_OPEN_WEB,
   MSG_PANEL_READY,
 } from '../../src/messages';
-import { liveScan, ScanUnsupportedError } from '../../src/live-scan';
+import { clearScan, liveScan, ScanUnsupportedError } from '../../src/live-scan';
 import {
   panelReducer,
   selectedFinding,
@@ -127,6 +127,7 @@ export default function Panel() {
     pageLabel: 'This page',
   }));
   const [actionMessage, setActionMessage] = useState<string | null>(null);
+  const [redact, setRedact] = useState(false);
 
   useEffect(() => {
     const onMessage = (message: unknown) => {
@@ -163,7 +164,7 @@ export default function Panel() {
   useEffect(() => {
     if (state.kind !== 'scanning') return;
     const controller = new AbortController();
-    liveScan(state.pageLabel, (value) => dispatch({ type: 'PROGRESS', value }), controller.signal)
+    liveScan(state.contextId, state.pageLabel, (value) => dispatch({ type: 'PROGRESS', value }), controller.signal, redact)
       .then((findings) => dispatch({ type: 'SCAN_COMPLETE', findings }))
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
@@ -194,6 +195,16 @@ export default function Panel() {
       contextId: newContextId(),
       pageLabel: state.pageLabel,
     });
+  }
+
+  async function clearCurrentScan() {
+    try {
+      await clearScan(state.contextId, new AbortController().signal);
+      setActionMessage('Session cleared. Nothing is stored.');
+      dispatch({ type: 'COLLAPSE' });
+    } catch {
+      setActionMessage('Could not clear the session. Try again.');
+    }
   }
 
   async function openInVeto() {
@@ -241,12 +252,16 @@ export default function Panel() {
             <p className="lede">
               Veto checks language from two lenses and shows risk with provenance you can inspect.
             </p>
+            <label className="redact-check">
+              <input type="checkbox" checked={redact} onChange={(event) => setRedact(event.target.checked)} />
+              Redact emails and phone numbers before analysis
+            </label>
             <div className="button-row">
               <button type="button" className="btn btn--primary" onClick={startScan}>
                 Scan this contract
               </button>
             </div>
-            <p className="micro">Live analysis. Contract text is sent to the configured provider only when you scan.</p>
+            <p className="micro">Live analysis. Contract text is sent to the configured AI and reference providers only when you scan.</p>
           </section>
         )}
 
@@ -299,7 +314,7 @@ export default function Panel() {
                 />
               ))}
             </ul>
-            <p className="micro">Live analysis. Contract text is sent to the configured provider only when you scan.</p>
+            <p className="micro">Live analysis. Contract text is sent to the configured AI and reference providers only when you scan.</p>
           </section>
         )}
 
@@ -377,7 +392,7 @@ export default function Panel() {
                     <p>{finding.recommendedRedline.rationale}</p>
                   </div>
                 </details>
-                <p className="micro">Live analysis. Contract text is sent to the configured provider only when you scan.</p>
+                <p className="micro">Live analysis. Contract text is sent to the configured AI and reference providers only when you scan.</p>
               </article>
             );
           })()}
@@ -403,12 +418,17 @@ export default function Panel() {
                 Back
               </button>
             </div>
-            <p className="micro">Live analysis. Contract text is sent to the configured provider only when you scan.</p>
+            <p className="micro">Live analysis. Contract text is sent to the configured AI and reference providers only when you scan.</p>
           </section>
         )}
       </main>
 
       <footer className="panel-footer">
+        {state.kind === 'findings' || state.kind === 'detail' ? (
+          <button type="button" className="btn footer-action" onClick={() => void clearCurrentScan()}>
+            Clear session
+          </button>
+        ) : null}
         <button type="button" className="btn btn--primary footer-action" onClick={openInVeto}>
           Open in Veto
         </button>

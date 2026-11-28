@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@config "../../tailwind.config.ts";
 
 :root {
   --bg: #0B0D10;
@@ -54,7 +55,7 @@ body {
 .font-display { font-family: var(--font-display); }
 .font-mono-data { font-family: var(--font-mono); }
 .card { border: 1px solid var(--border); border-radius: 16px; background: var(--bg-panel); }
-.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent-text); }
 .btn-primary {
   display: inline-flex; align-items: center; justify-content: center;
   border-radius: 999px; background: var(--accent); color: #140A09;
@@ -103,11 +104,19 @@ body {
 @keyframes span-flash {
   0% { background: transparent; }
   50% { background: rgba(217,74,58,0.16); }
-  100% { background: var(--accent-soft); }
+  100% { background: transparent; }
 }
 .lens-card { animation: lens-resolve var(--duration-base) var(--ease) both; }
 @keyframes lens-resolve { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .state-fade { animation: state-fade var(--duration-base) var(--ease) both; }
+
+.skeleton {
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--bg-soft), rgba(243,241,236,0.08), var(--bg-soft));
+  background-size: 200% 100%;
+  animation: skeleton-sweep 1200ms linear infinite;
+}
+@keyframes skeleton-sweep { to { background-position: -200% 0; } }
 @keyframes state-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .scan-line { animation: scan var(--duration-scan) linear infinite; }
 @keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
@@ -124,6 +133,8 @@ body {
   .provenance-canvas { animation: none; }
   .reveal { opacity: 1; transform: none; filter: none; }
   .preview-progress { transform: scaleX(1); animation: none; }
-  .source-span-flash { animation: none; outline: 2px solid var(--accent); }
+  .source-span-flash { animation: none; outline: 2px solid var(--accent); background: transparent; }
+  .reveal { transition: opacity 200ms linear !important; }
   .lens-card { animation: none; }
+  .skeleton { animation: none; opacity: 0.6; }
 }

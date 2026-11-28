@@ -7,6 +7,7 @@
     "dev": "wxt",
     "prepare": "wxt prepare",
     "build": "wxt build",
+    "package": "wxt build && cd .output && python3 -m zipfile -c chrome-mv3.zip chrome-mv3",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

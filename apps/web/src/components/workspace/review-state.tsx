@@ -4,8 +4,8 @@ import type { ContractDocument } from '@veto/shared';
 import { SAMPLE_TEXT } from '@/lib/sample';
 
 /**
- * In-memory review UI state. Nothing here is written to localStorage or
- * sessionStorage, and nothing leaves the browser unless the user exports it.
+ * In-memory review UI state. Nothing here is written to persistent
+ * browser storage, and nothing leaves the browser unless the user exports it.
  */
 
 export type RedlineDecision = 'accepted' | 'rejected';

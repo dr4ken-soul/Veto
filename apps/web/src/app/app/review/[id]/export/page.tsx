@@ -90,7 +90,7 @@ export default function ExportPage() {
   }
 
   const reviewedCount = findings.filter((finding) => hasDecision(reviewId, finding.id)).length;
-  const canExport = findings.length === 0 || reviewedCount > 0;
+  const canExport = findings.every((finding) => hasDecision(reviewId, finding.id));
 
   const previewSummary = useMemo(() => {
     if (!documentData) return '';
@@ -108,7 +108,8 @@ export default function ExportPage() {
         clauseLabel(finding),
         `Severity: ${severityLabel(finding.severity)}`,
         `Confidence: ${finding.confidence.toFixed(2)}`,
-        `Decision: ${decision === 'accepted' ? 'Accepted' : 'Rejected'}`,
+        `Decision: ${hasDecision(reviewId, finding.id) ? (decision === 'accepted' ? 'Accepted' : 'Rejected') : 'Not reviewed'}`,
+        `Provenance: ${finding.provenance.map((span) => `${span.label} (${span.sourceType})${span.url ? ` ${span.url}` : ''}`).join('; ') || 'None supplied.'}`,
         `Your position: ${finding.yourPosition || 'Not supplied.'}`,
         `Counterparty lens: ${finding.counterpartyLens || 'Not supplied.'}`,
         `Synthesis: ${finding.synthesis || 'Not supplied.'}`,
@@ -180,6 +181,7 @@ export default function ExportPage() {
         clauseLabel(finding),
         `Severity: ${severityLabel(finding.severity)}`,
         `Confidence: ${finding.confidence.toFixed(2)}`,
+        `Provenance: ${finding.provenance.map((span) => `${span.label} (${span.sourceType})${span.url ? ` ${span.url}` : ''}`).join('; ') || 'None supplied.'}`,
         '',
         'Original',
         '',
@@ -266,9 +268,12 @@ export default function ExportPage() {
             Back to workspace
           </a>
         </div>
-        <div role="status" aria-live="polite" className="mt-4 min-h-6 text-sm text-[var(--info)]">
-          {notice ? <p>{notice}</p> : null}
-        </div>
+        <div aria-live="polite" className="mt-4 min-h-6 text-sm text-[var(--info)]" />
+        {notice ? (
+          <div role="status" className="fixed bottom-6 right-6 z-[60] max-w-sm rounded-xl border border-[var(--border)] bg-[var(--bg-panel)] px-4 py-3 text-sm text-[var(--text)] shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
+            {notice}
+          </div>
+        ) : null}
 
         {findings.length === 0 ? (
           <div className="card mt-6 p-6 sm:p-8">

@@ -43,7 +43,7 @@ export function resolveProviderConfig(): ProviderConfig {
 
 const SYSTEM = `You are Veto, a contract clause stress tester. You are not a lawyer and you do not give legal advice.
 Return only a JSON object with this shape:
-{"title":string,"riskType":string,"severity":"low"|"medium"|"high"|"critical","confidence":number between 0 and 1,"yourPosition":string,"counterpartyLens":string,"synthesis":string,"recommendedRedline":{"original":string,"proposed":string,"rationale":string},"provenance":[{"sourceType":"contract"|"reference","text":string,"label":string,"url"?:string}],"requiresHumanReview":boolean}
+{"title":string,"riskType":string,"severity":"low"|"medium"|"high"|"critical","confidence":number between 0 and 1,"yourPosition":string,"counterpartyLens":string,"synthesis":string,"recommendedRedline":{"original":string,"proposed":string,"rationale":string},"provenance":[{"sourceId":string,"sourceType":"contract"|"reference","text":string,"label":string,"url"?:string}],"requiresHumanReview":boolean}
 Rules: every finding needs at least one provenance entry with sourceType contract and text quoted verbatim from the clause. You may also cite reference text verbatim with sourceType reference and the exact url supplied. Never invent a url. quote provenance.text verbatim from the clause text provided using a span of at least 8 characters. Never invent citations, statutes or case law. Never present certainty. Keep each explanation short and specific to this clause. The two lenses must argue genuine opposing interests. Use British English and no em dashes.`;
 
 export async function analyseClause(input: AnalyzeInput): Promise<ClauseFinding> {
@@ -99,7 +99,7 @@ export async function analyseClause(input: AnalyzeInput): Promise<ClauseFinding>
       provenance: Array.isArray(raw.provenance) ? (raw.provenance as ClauseFinding['provenance']) : [],
       requiresHumanReview: Boolean(raw.requiresHumanReview),
     };
-    return validateFinding(finding, input.document);
+    return validateFinding(finding, input.document, input.references ?? [], input.clause);
   } finally {
     clearTimeout(timer);
   }
