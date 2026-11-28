@@ -35,8 +35,8 @@ Veto uses Groq by default through its OpenAI-compatible endpoint.
 
 Leave every optional value blank until you choose a provider. Veto works without them.
 
-- `REFERENCE_INDEX_URL` and `REFERENCE_INDEX_API_KEY`: an optional external evidence service for retrieved reference spans. Options include a search API such as Tavily (https://app.tavily.com) or a vector index such as Pinecone (https://app.pinecone.io). With no provider, findings use only contract source spans.
-- `DATABASE_URL`: optional opt-in persistence. Options include Neon (https://console.neon.tech/signup) or Supabase (https://supabase.com/dashboard). With no provider, sessions stay in memory and contracts are not stored.
+- `REFERENCE_INDEX_URL` and `REFERENCE_INDEX_API_KEY`: Tavily is the chosen provider (https://app.tavily.com). Its free Researcher plan gives 1,000 credits per month with no card and no automatic charges. Pinecone's free Starter tier exists but is a vector store you must populate, so Tavily fits grounded web references better. With no key, findings use only contract source spans.
+- `DATABASE_URL`: Supabase is the chosen provider (https://supabase.com/dashboard). Use the Transaction pooler URI from the Connect dialog and run `supabase/schema.sql`. With no URL, sessions stay in memory and contracts are not stored.
 - `STORAGE_BUCKET`: optional object storage for saved exports, for example Cloudflare R2 (https://dash.cloudflare.com). With no provider, exports are produced in the browser.
 - `EXTENSION_ALLOWED_ORIGINS`: optional allowlist for the extension handoff. Blank uses the configured web app URL.
 

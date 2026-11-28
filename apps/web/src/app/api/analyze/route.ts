@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { analyseClause, AiNotConfiguredError } from '@/lib/ai';
+import { analyseClause, AiNotConfiguredError, redact } from '@/lib/ai';
+import { findReferences } from '@/lib/references';
 import { getDocument, getSession, updateSession } from '@/lib/store';
 
 export const runtime = 'nodejs';
@@ -19,8 +20,10 @@ export async function POST(request: Request) {
     if (!clause) {
       return NextResponse.json({ error: 'Select a clause from the document and try again.' }, { status: 400 });
     }
+    const redactText = Boolean(body.redactText);
     updateSession(reviewId, { status: 'analyzing', selectedClauseId: clauseId });
-    const finding = await analyseClause({ document, clause, redactText: Boolean(body.redactText) });
+    const references = await findReferences(redactText ? redact(clause.text) : clause.text);
+    const finding = await analyseClause({ document, clause, redactText, references });
     const current = getSession(reviewId)!;
     const findings = [...current.findings.filter((f) => f.clauseId !== clauseId), finding];
     const next = updateSession(reviewId, { status: 'complete', findings, selectedClauseId: clauseId });

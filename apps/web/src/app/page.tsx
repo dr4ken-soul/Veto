@@ -8,6 +8,7 @@ import SiteNav from '@/components/landing/site-nav';
 import Tension from '@/components/landing/tension';
 import Trust from '@/components/landing/trust';
 import WorkspacePreview from '@/components/landing/workspace-preview';
+import ScrollReveal from '@/components/landing/scroll-reveal';
 
 export default function HomePage() {
   return (
@@ -20,16 +21,16 @@ export default function HomePage() {
       </a>
       <SiteNav />
       <main id="main" className="relative z-10">
-        <Hero />
-        <Tension />
-        <Mechanism />
-        <WorkspacePreview />
-        <ExtensionProof />
-        <RedlineProof />
-        <Trust />
-        <FinalCta />
+        <ScrollReveal delay={0}><Hero /></ScrollReveal>
+        <ScrollReveal delay={80}><Tension /></ScrollReveal>
+        <ScrollReveal delay={120}><Mechanism /></ScrollReveal>
+        <ScrollReveal delay={80}><WorkspacePreview /></ScrollReveal>
+        <ScrollReveal delay={120}><ExtensionProof /></ScrollReveal>
+        <ScrollReveal delay={80}><RedlineProof /></ScrollReveal>
+        <ScrollReveal delay={120}><Trust /></ScrollReveal>
+        <ScrollReveal delay={0}><FinalCta /></ScrollReveal>
       </main>
-      <SiteFooter />
+      <ScrollReveal delay={0}><SiteFooter /></ScrollReveal>
     </>
   );
 }

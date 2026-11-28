@@ -223,24 +223,46 @@ export default function IntelligencePane({
                 </p>
               ) : (
                 <div className="mt-3 flex flex-col gap-2">
-                  {finding.provenance.map((span, index) => (
-                    <button
-                      key={`${span.sourceId}-${index}`}
-                      type="button"
-                      aria-pressed={activeSpanIndex === index}
-                      onClick={() => onHighlightSpan(index)}
-                      className={`rounded-[10px] border px-4 py-3 text-left transition-colors duration-[var(--duration-base)] ${
-                        activeSpanIndex === index
-                          ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
-                          : 'border-[var(--border)] bg-[var(--bg-elevated)] hover:border-[rgba(217,74,58,0.45)]'
-                      }`}
-                    >
-                      <span className="font-mono-data block text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
-                        {span.label || `Source span ${index + 1}`}
-                      </span>
-                      <span className="mt-1 block text-[13px] leading-6 text-[var(--text)]">“{span.text}”</span>
-                    </button>
-                  ))}
+                  {finding.provenance.map((span, index) => {
+                    const label = span.label || `Source span ${index + 1}`;
+                    const summary = (
+                      <>
+                        <span className="font-mono-data block text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                          {label}
+                        </span>
+                        <span className="mt-1 block text-[13px] leading-6 text-[var(--text)]">“{span.text}”</span>
+                      </>
+                    );
+                    if (span.sourceType === 'reference' && span.url) {
+                      return (
+                        <a
+                          key={`${span.sourceId}-${index}`}
+                          href={span.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-[10px] border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 transition-colors duration-[var(--duration-base)] hover:border-[var(--info)]"
+                        >
+                          {summary}
+                          <span className="font-mono-data mt-2 block text-[11px] text-[var(--info)]">Open source</span>
+                        </a>
+                      );
+                    }
+                    return (
+                      <button
+                        key={`${span.sourceId}-${index}`}
+                        type="button"
+                        aria-pressed={activeSpanIndex === index}
+                        onClick={() => onHighlightSpan(index)}
+                        className={`rounded-[10px] border px-4 py-3 text-left transition-colors duration-[var(--duration-base)] ${
+                          activeSpanIndex === index
+                            ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                            : 'border-[var(--border)] bg-[var(--bg-elevated)] hover:border-[rgba(217,74,58,0.45)]'
+                        }`}
+                      >
+                        {summary}
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </div>

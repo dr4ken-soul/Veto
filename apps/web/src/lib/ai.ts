@@ -1,4 +1,4 @@
-import type { ClauseBlock, ClauseFinding, ContractDocument } from '@veto/shared';
+import type { ClauseBlock, ClauseFinding, ContractDocument, SourceSpan } from '@veto/shared';
 import { validateFinding } from './provenance';
 
 export class AiNotConfiguredError extends Error {
@@ -18,6 +18,7 @@ export interface AnalyzeInput {
   document: ContractDocument;
   clause: ClauseBlock;
   redactText?: boolean;
+  references?: SourceSpan[];
 }
 
 export interface ProviderConfig {
@@ -42,8 +43,8 @@ export function resolveProviderConfig(): ProviderConfig {
 
 const SYSTEM = `You are Veto, a contract clause stress tester. You are not a lawyer and you do not give legal advice.
 Return only a JSON object with this shape:
-{"title":string,"riskType":string,"severity":"low"|"medium"|"high"|"critical","confidence":number between 0 and 1,"yourPosition":string,"counterpartyLens":string,"synthesis":string,"recommendedRedline":{"original":string,"proposed":string,"rationale":string},"provenance":[{"sourceType":"contract","text":string,"label":string}],"requiresHumanReview":boolean}
-Rules: quote provenance.text verbatim from the clause text provided using a span of at least 8 characters. Never invent citations, statutes or case law. Never present certainty. Keep each explanation short and specific to this clause. The two lenses must argue genuine opposing interests. Use British English and no em dashes.`;
+{"title":string,"riskType":string,"severity":"low"|"medium"|"high"|"critical","confidence":number between 0 and 1,"yourPosition":string,"counterpartyLens":string,"synthesis":string,"recommendedRedline":{"original":string,"proposed":string,"rationale":string},"provenance":[{"sourceType":"contract"|"reference","text":string,"label":string,"url"?:string}],"requiresHumanReview":boolean}
+Rules: every finding needs at least one provenance entry with sourceType contract and text quoted verbatim from the clause. You may also cite reference text verbatim with sourceType reference and the exact url supplied. Never invent a url. quote provenance.text verbatim from the clause text provided using a span of at least 8 characters. Never invent citations, statutes or case law. Never present certainty. Keep each explanation short and specific to this clause. The two lenses must argue genuine opposing interests. Use British English and no em dashes.`;
 
 export async function analyseClause(input: AnalyzeInput): Promise<ClauseFinding> {
   const key = process.env.AI_API_KEY;
@@ -68,7 +69,7 @@ export async function analyseClause(input: AnalyzeInput): Promise<ClauseFinding>
           { role: 'system', content: SYSTEM },
           {
             role: 'user',
-            content: `Contract: ${input.document.name}\nClause id: ${input.clause.id}\nClause heading: ${input.clause.heading ?? 'None'}\nClause text:\n${clauseText}`,
+            content: `Contract: ${input.document.name}\nClause id: ${input.clause.id}\nClause heading: ${input.clause.heading ?? 'None'}\nClause text:\n${clauseText}${input.references?.length ? `\n\nReference passages supplied by the reference service. Each is a web page, not legal authority. Cite only verbatim text with its url:\n${input.references.map((ref) => `[${ref.label}] ${ref.url}\n${ref.text}`).join('\n\n')}` : ''}`,
           },
         ],
       }),

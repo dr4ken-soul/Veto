@@ -3,6 +3,12 @@ import type { ClauseFinding, ContractDocument, SourceSpan } from '@veto/shared';
 export function validateFinding(finding: ClauseFinding, document: ContractDocument): ClauseFinding {
   const valid: SourceSpan[] = [];
   for (const span of finding.provenance ?? []) {
+    if (span.sourceType === 'reference') {
+      const url = (span.url ?? '').trim();
+      const refText = (span.text ?? '').trim();
+      if (url.startsWith('https://') && refText.length >= 8) valid.push({ ...span, text: refText, url });
+      continue;
+    }
     if (span.sourceType !== 'contract') continue;
     const text = (span.text ?? '').trim();
     if (text.length < 8) continue;
@@ -15,7 +21,7 @@ export function validateFinding(finding: ClauseFinding, document: ContractDocume
       endOffset: idx + text.length,
     });
   }
-  if (valid.length === 0) {
+  if (valid.length === 0 || !valid.some((span) => span.sourceType === 'contract')) {
     return {
       ...finding,
       provenance: [],

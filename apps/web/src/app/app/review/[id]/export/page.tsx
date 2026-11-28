@@ -31,6 +31,7 @@ export default function ExportPage() {
   const [decisionTick, setDecisionTick] = useState(0);
   const [notice, setNotice] = useState('');
   const [summaryText, setSummaryText] = useState('');
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!reviewId) {
@@ -126,6 +127,27 @@ export default function ExportPage() {
       setNotice('Summary copied to clipboard.');
     } catch {
       setNotice('Copy is unavailable in this browser. Select the summary below to copy it manually.');
+    }
+  }
+
+  async function saveReview() {
+    setSaving(true);
+    try {
+      const response = await fetch('/api/review/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reviewId, summary: previewSummary }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setNotice(payload?.error ?? 'Saving failed. Check DATABASE_URL and try again.');
+        return;
+      }
+      setNotice('Review saved to your configured database.');
+    } catch {
+      setNotice('Saving failed. Check the connection and try again.');
+    } finally {
+      setSaving(false);
     }
   }
 
@@ -227,6 +249,9 @@ export default function ExportPage() {
           </button>
           <button type="button" className="btn-secondary" onClick={exportMarkdown}>
             Export markdown
+          </button>
+          <button type="button" className="btn-secondary" onClick={() => void saveReview()} disabled={saving}>
+            {saving ? 'Saving...' : 'Save review (opt-in)'}
           </button>
           <a href={`/app/review/${encodeURIComponent(reviewId)}`} className="rounded-md px-2 py-2 text-sm text-[var(--text-muted)] hover:text-[var(--text)]">
             Back to workspace
