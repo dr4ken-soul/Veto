@@ -42,8 +42,8 @@ export default function ProvenanceCanvas() {
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.008,
-        vy: (Math.random() - 0.5) * 0.008,
+        vx: (Math.random() - 0.5) * 0.02,
+        vy: (Math.random() - 0.5) * 0.02,
         radius: 1.5 + Math.random() * 1.5,
       }));
     };
@@ -60,7 +60,7 @@ export default function ProvenanceCanvas() {
           const dy = a.y - b.y;
           const distance = Math.hypot(dx, dy);
           if (distance > LINK_DISTANCE) continue;
-          const alpha = (1 - distance / LINK_DISTANCE) * 0.35;
+          const alpha = (1 - distance / LINK_DISTANCE) * 0.55;
           ctx.strokeStyle = `rgba(${ACCENT}, ${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -71,7 +71,7 @@ export default function ProvenanceCanvas() {
 
       for (let i = 0; i < nodes.length; i += 1) {
         const node = nodes[i];
-        const pulse = 0.25 + 0.1 * Math.sin(time / 900 + i * 0.7);
+        const pulse = 0.38 + 0.16 * Math.sin(time / 900 + i * 0.7);
         ctx.fillStyle = `rgba(${ACCENT}, ${pulse.toFixed(3)})`;
         ctx.shadowBlur = 10;
         ctx.shadowColor = `rgba(${ACCENT}, 0.45)`;
@@ -85,7 +85,7 @@ export default function ProvenanceCanvas() {
       const progress = ((time / 16000) % 1) * (width + 320) - 160;
       const gradient = ctx.createLinearGradient(progress - 140, 0, progress + 140, height);
       gradient.addColorStop(0, `rgba(${ACCENT}, 0)`);
-      gradient.addColorStop(0.5, `rgba(${ACCENT}, 0.1)`);
+      gradient.addColorStop(0.5, `rgba(${ACCENT}, 0.24)`);
       gradient.addColorStop(1, `rgba(${ACCENT}, 0)`);
       ctx.strokeStyle = gradient;
       ctx.lineWidth = 2;
@@ -148,7 +148,7 @@ export default function ProvenanceCanvas() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="provenance-canvas pointer-events-none absolute inset-0 z-0 overflow-hidden">
+    <div aria-hidden="true" className="provenance-canvas pointer-events-none absolute inset-0 z-[2] overflow-hidden">
       <canvas ref={canvasRef} className="h-full w-full" />
     </div>
   );
