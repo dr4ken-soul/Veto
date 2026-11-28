@@ -1,6 +1,6 @@
 # Veto specification audit
 
-Audit date: 2026-11-28. Source of truth: the full `.md` documents supplied by the user in this topic. The originally pushed repo copies were shortened reconstructions; they have now been replaced with the exact attached files, all ten of which are present at the repo root.
+Audit date: 2026-11-28. Source of truth: the full `.md` documents supplied by the user in this topic. The originally pushed repo copies were shortened reconstructions; they have now been replaced with the exact attached four core documents at the repo root. Referenced skill and guide files are deliberately not tracked in this repo.
 
 ## Frontend spec, section by section
 
@@ -68,3 +68,17 @@ Audit date: 2026-11-28. Source of truth: the full `.md` documents supplied by th
 ## Conclusion
 
 All implemented surfaces now match the specified structure and locked copy, with the fixes above. The remaining blockers are credentials (Groq, Tavily, Supabase) and tasks that require the user or a browser runtime. No claim of a live AI result or saved record is made without those credentials.
+
+## Second full audit against the exact attached FRONTEND_SPEC.md
+
+A fresh section-by-section audit of the restored full spec found 32 issues. The following were fixed in code: accessible accent text colour (the original vermilion failed AA as small text on dark panels), z-index tokens and hero overlay, focus ring and radius tokens, fixed transparent-to-solid nav with active underline and focus-trapped dialog, hero grid and exact copy styling, canvas fallback/drift/opacity/mobile node count, workspace preview labels/action/selection treatment, extension proof labels and panel sizing, redline diff colours and Export CTA, trust note box, final CTA and footer, dashboard header/labels/dropzone, workspace status pill/Export/xl grid/sticky pane, document rows with risk dots and arrow keys, lens cards/synthesis/revert control, provenance flash and High risk copy, export gate and privacy disclosure, extension copy/sticky header/footer/progress, handoff URL that lands on a working sample review, and a route error boundary.
+
+Still open and not claimed as complete:
+
+- Tension section is not the exact 7/5 twelve-column statement/evidence split; mechanism connector is present but the specified stepped sequence proportions are approximate.
+- Workspace preview is not the exact 4/8 twelve-column split; extension proof is not the exact two-column composition.
+- Extension scanning still uses clearly labelled bundled findings, not live analysis of page text.
+- No user-triggered cancel for an in-flight stress test, and entrances replay once rather than on every viewport re-entry.
+- Responsive behaviour at 360/768/1024/1440 and formal contrast measurement have no browser evidence. Live AI, Tavily and Supabase calls remain untested without credentials.
+
+Verification after this round: 8/8 tests, both typechecks, web build, extension build all pass.

@@ -250,7 +250,7 @@ export default function Panel() {
         {state.kind === 'scanning' && (
           <section aria-labelledby="scan-heading">
             <h1 className="section-title" id="scan-heading">
-              Scanning this contract
+              Scanning clauses
             </h1>
             <p className="lede">{state.pageLabel}. This is a mocked scan with bundled findings.</p>
             <div
@@ -385,7 +385,7 @@ export default function Panel() {
               {state.reason === 'unsupported' ? 'Unsupported page' : 'Scan error'}
             </p>
             <h1 className="section-title" id="error-heading">
-              {state.reason === 'unsupported' ? 'This page cannot be scanned' : 'Scan failed'}
+              {state.reason === 'unsupported' ? 'Unable to scan this page' : 'Unable to scan this page'}
             </h1>
             <p className="lede">{state.message}</p>
             <div className="button-row">

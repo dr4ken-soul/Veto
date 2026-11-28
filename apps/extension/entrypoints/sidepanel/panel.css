@@ -26,6 +26,10 @@
   --veto-dur-mid: 220ms;
   --veto-dur-slow: 420ms;
   --veto-dur-sweep: 900ms;
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --duration-slow: 420ms;
+  --duration-scan: 900ms;
   --veto-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -59,6 +63,9 @@ body {
 }
 
 .panel-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   padding: 16px 16px 12px;
   background: var(--veto-bg-elevated);
   border-bottom: 1px solid var(--veto-border);
@@ -107,6 +114,9 @@ body {
 }
 
 .panel-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
   padding: 12px 16px 16px;
   background: var(--veto-bg-elevated);
   border-top: 1px solid var(--veto-border);
@@ -319,7 +329,7 @@ body {
 
 .progress {
   position: relative;
-  height: 8px;
+  height: 6px;
   margin: 16px 0 8px;
   overflow: hidden;
   border: 1px solid var(--veto-border);

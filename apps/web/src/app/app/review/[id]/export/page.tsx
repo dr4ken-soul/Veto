@@ -10,6 +10,7 @@ import ReviewUnavailable from '@/components/workspace/unavailable';
 import DiffView from '@/components/workspace/diff-view';
 import {
   getDecision,
+  hasDecision,
   getSavedRedline,
   repairDocumentClauses,
   setDecision,
@@ -83,6 +84,9 @@ export default function ExportPage() {
   function proposedFor(finding: ClauseFinding): string {
     return getSavedRedline(reviewId, finding.id)?.proposed ?? finding.recommendedRedline.proposed;
   }
+
+  const reviewedCount = findings.filter((finding) => hasDecision(reviewId, finding.id)).length;
+  const canExport = findings.length === 0 || reviewedCount > 0;
 
   const previewSummary = useMemo(() => {
     if (!documentData) return '';
@@ -239,18 +243,19 @@ export default function ExportPage() {
         </p>
 
         <div className="mt-8 rounded-[16px] border border-[rgba(217,74,58,0.5)] bg-[var(--accent-soft)] p-5 sm:p-6">
-          <p className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--accent)]">DISCLAIMER</p>
+          <p className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--accent-text)]">DISCLAIMER</p>
           <p className="font-display mt-2 text-xl leading-8 text-[var(--text)] sm:text-2xl">{DISCLAIMER}</p>
+          <p className="mt-3 text-[13px] leading-6 text-[var(--text-muted)]">Contracts are processed in memory and are not stored by default. Saving to your configured database is an explicit action.</p>
         </div>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <button type="button" className="btn-primary" onClick={() => void copySummary()}>
+          <button type="button" className="btn-primary" onClick={() => void copySummary()} disabled={!canExport}>
             Copy summary
           </button>
-          <button type="button" className="btn-secondary" onClick={exportMarkdown}>
+          <button type="button" className="btn-secondary" onClick={exportMarkdown} disabled={!canExport}>
             Export markdown
           </button>
-          <button type="button" className="btn-secondary" onClick={() => void saveReview()} disabled={saving}>
+          <button type="button" className="btn-secondary" onClick={() => void saveReview()} disabled={saving || !canExport}>
             {saving ? 'Saving...' : 'Save review (opt-in)'}
           </button>
           <a href={`/app/review/${encodeURIComponent(reviewId)}`} className="rounded-md px-2 py-2 text-sm text-[var(--text-muted)] hover:text-[var(--text)]">

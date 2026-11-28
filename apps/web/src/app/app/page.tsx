@@ -118,22 +118,22 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       <a
         href="#main"
-        className="sr-only rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[#140A09] focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60]"
+        className="sr-only rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[#140A09] focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70]"
       >
         Skip to main content
       </a>
-      <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--bg)]">
-        <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-12">
+      <header className="sticky top-0 z-20 h-16 border-b border-white/10 bg-[#0B0D10]/85 backdrop-blur-md">
+        <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between gap-4 px-4 md:px-6 xl:px-8">
           <a href="/" className="font-display rounded-md text-[22px] font-semibold tracking-[-0.04em]">
             Veto
           </a>
           <span className="font-mono-data text-[11px] uppercase tracking-[0.18em] text-[var(--text-dim)]">
-            Web app
+            Dashboard
           </span>
         </div>
       </header>
 
-      <main id="main" className="mx-auto w-full max-w-[1280px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+      <main id="main" className="mx-auto w-full max-w-[1600px] px-4 py-12 md:px-6 xl:px-8 lg:py-16">
         <p className="eyebrow">WEB APP</p>
         <h1 className="font-display mt-4 max-w-3xl text-balance text-[clamp(2.25rem,5vw,4rem)] leading-[1.05] tracking-[-0.04em]">
           Stress-test every clause before you sign.
@@ -177,7 +177,7 @@ export default function DashboardPage() {
                 At least 40 characters. Contracts are processed in memory and are not stored by default.
               </p>
               <p id="paste-error" aria-live="polite" className="mt-2 min-h-5 text-sm text-[var(--warning)]">
-                {pasteError ? <span role="alert">{pasteError}</span> : null}
+                {pasteError ? <span aria-live="polite">{pasteError}</span> : null}
               </p>
               <button type="submit" className="btn-primary mt-4 w-full sm:w-auto" disabled={busy !== null}>
                 {busy === 'paste' ? 'Starting review...' : 'Start a review'}
@@ -189,7 +189,7 @@ export default function DashboardPage() {
             <section
               id="upload"
               aria-labelledby="upload-heading"
-              className={`card min-w-0 p-6 sm:p-8 ${dragging ? 'border-[var(--accent)]' : ''}`}
+              className={`min-w-0 rounded-xl border border-dashed border-white/20 p-8 text-center ${dragging ? 'border-[rgba(217,74,58,0.5)] bg-[rgba(217,74,58,0.06)]' : 'bg-[var(--bg-panel)]'}`}
               onDragOver={(event) => {
                 event.preventDefault();
                 setDragging(true);
@@ -223,7 +223,7 @@ export default function DashboardPage() {
                 onClick={() => fileInputRef.current?.click()}
                 disabled={busy !== null}
               >
-                Choose a file
+                Choose file
               </button>
               {uploadName ? (
                 <p className="font-mono-data mt-4 break-all text-[11px] text-[var(--text-dim)]">{uploadName}</p>
@@ -232,7 +232,7 @@ export default function DashboardPage() {
                 Files are read in the browser and sent to the server only when you start the review.
               </p>
               <p id="upload-error" aria-live="polite" className="mt-2 min-h-5 text-sm text-[var(--warning)]">
-                {uploadError ? <span role="alert">{uploadError}</span> : null}
+                {uploadError ? <span aria-live="polite">{uploadError}</span> : null}
               </p>
             </section>
 
@@ -246,7 +246,7 @@ export default function DashboardPage() {
                 {busy === 'sample' ? 'Loading sample contract...' : 'Load sample contract'}
               </button>
               <div aria-live="polite" className="mt-3 min-h-5 text-sm text-[var(--warning)]">
-                {sampleError ? <p role="alert">{sampleError}</p> : null}
+                {sampleError ? <p aria-live="polite">{sampleError}</p> : null}
               </div>
             </section>
           </div>

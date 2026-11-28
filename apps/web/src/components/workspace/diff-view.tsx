@@ -65,11 +65,11 @@ export default function DiffView({ original, proposed, label }: { original: stri
     <div>
       <div className="mb-3 flex flex-wrap gap-4 text-[11px] text-[var(--text-dim)]">
         <span className="inline-flex items-center gap-2">
-          <ins className="rounded-sm bg-[rgba(127,181,138,0.16)] px-1 text-[var(--success)] no-underline">Added</ins>
+          <ins className="rounded-sm bg-[rgba(127,181,138,0.16)] px-1 text-[#DCEFE0] no-underline">Added</ins>
           proposed text
         </span>
         <span className="inline-flex items-center gap-2">
-          <del className="rounded-sm bg-[var(--accent-soft)] px-1 text-[var(--text)]">Removed</del>
+          <del className="rounded-sm bg-[rgba(217,74,58,0.16)] px-1 text-[#FFD3CE]">Removed</del>
           original text
         </span>
       </div>
@@ -86,7 +86,7 @@ export default function DiffView({ original, proposed, label }: { original: stri
             return (
               <ins
                 key={`${index}-added`}
-                className="rounded-sm bg-[rgba(127,181,138,0.16)] px-0.5 text-[var(--success)] underline decoration-[var(--success)] underline-offset-2"
+                className="rounded-sm bg-[rgba(127,181,138,0.16)] px-0.5 text-[#DCEFE0] underline decoration-[#DCEFE0] underline-offset-2"
               >
                 {`${token.text} `}
               </ins>
@@ -95,7 +95,7 @@ export default function DiffView({ original, proposed, label }: { original: stri
           return (
             <del
               key={`${index}-removed`}
-              className="rounded-sm bg-[var(--accent-soft)] px-0.5 text-[var(--text)] line-through decoration-[var(--accent)]"
+              className="rounded-sm bg-[rgba(217,74,58,0.16)] px-0.5 text-[#FFD3CE] line-through decoration-[#FFD3CE]"
             >
               {`${token.text} `}
             </del>

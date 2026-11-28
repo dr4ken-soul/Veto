@@ -11,29 +11,29 @@ export default function RedlineProof() {
           description="Veto drafts the change. You accept, edit or reject each one before export."
         />
 
-        <div className="grid min-w-0 gap-4 lg:grid-cols-2">
-          <article className="card min-w-0 p-5 sm:p-6">
+        <div className="grid min-w-0 gap-0 overflow-hidden rounded-2xl border border-white/10 md:grid-cols-2">
+          <article className="min-w-0 bg-[#151A21] p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-display text-xl">Original</h3>
               <Chip>Clause 4.2</Chip>
             </div>
             <p className="mt-5 text-[14px] leading-7 text-[var(--text-muted)]">
               The receiving party may use residuals, meaning information retained in unaided memory,{' '}
-              <del className="text-[var(--accent)]">
+              <del className="bg-[rgba(217,74,58,0.16)] text-[#FFD3CE] line-through">
                 for any purpose without restriction or payment, including developing competing products and services
               </del>
               .
             </p>
           </article>
 
-          <article className="card min-w-0 border-[var(--accent)] p-5 sm:p-6">
+          <article className="min-w-0 bg-[#141B17] p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-display text-xl">Proposed redline</h3>
               <Chip>Draft for review</Chip>
             </div>
             <p className="mt-5 text-[14px] leading-7 text-[var(--text-muted)]">
               The receiving party may use residuals, meaning information retained in unaided memory,{' '}
-              <ins className="text-[var(--success)] no-underline">
+              <ins className="bg-[rgba(127,181,138,0.16)] text-[#DCEFE0] no-underline">
                 only for the purpose of this Agreement, and may not use them to develop competing products or services
               </ins>
               .
@@ -56,11 +56,11 @@ export default function RedlineProof() {
           </ul>
           <div className="mt-6 flex flex-wrap gap-3">
             <span className="btn-secondary">Copy summary</span>
-            <span className="btn-primary">Export markdown</span>
+            <span className="btn-primary">Export</span>
           </div>
         </div>
 
-        <p className="font-mono-data mt-8 text-xs leading-6 text-[var(--text-dim)]">
+        <p className="mt-4 text-xs leading-6 text-[var(--text-dim)]">
           Not legal advice. Review all changes before sharing or signing.
         </p>
       </div>

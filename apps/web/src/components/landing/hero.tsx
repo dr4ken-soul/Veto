@@ -3,22 +3,23 @@ import { Chip } from './primitives';
 
 export default function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative isolate min-h-[92svh] overflow-hidden border-b border-[var(--border)]">
+    <section id="top" aria-labelledby="hero-title" className="relative isolate min-h-[92svh] overflow-hidden border-b border-[var(--border)] pt-28 pb-16 md:pt-32 md:pb-20">
       <ProvenanceCanvas />
-      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-20 pt-16 sm:px-8 lg:px-12 lg:pb-28 lg:pt-24">
-        <div className="grid min-w-0 gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16">
-          <div className="min-w-0">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(90deg,rgba(11,13,16,0.92)_0%,rgba(11,13,16,0.72)_45%,rgba(11,13,16,0.88)_100%)]" />
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 md:px-8 lg:px-10">
+        <div className="grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="min-w-0 lg:col-span-6">
             <p className="eyebrow">ADVERSARIAL CONTRACT REVIEW</p>
             <h1
               id="hero-title"
-              className="font-display mt-6 max-w-[17ch] text-balance text-[clamp(2.6rem,6vw,4.75rem)] leading-[1.03] tracking-[-0.04em]"
+              className="font-display mt-5 max-w-[12ch] text-5xl leading-[0.95] tracking-[-0.03em] sm:text-6xl lg:text-7xl"
             >
               Stress-test every clause before you sign.
             </h1>
-            <p className="mt-6 max-w-xl text-[15px] leading-8 text-[var(--text-muted)] sm:text-[17px]">
+            <p className="mt-6 max-w-[62ch] text-base leading-relaxed text-[var(--text-muted)] md:text-lg">
               Veto challenges contract language from two lenses, surfaces grounded risk with provenance, and drafts redlines you can review before export.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
               <a href="/app?demo=sample" className="btn-primary">
                 Start a review
               </a>
@@ -26,13 +27,13 @@ export default function Hero() {
                 See how it works
               </a>
             </div>
-            <p className="font-mono-data mt-6 text-xs leading-6 text-[var(--text-dim)]">
+            <p className="mt-4 text-xs leading-6 text-[var(--text-dim)] sm:text-sm">
               Not legal advice. You review every redline before export.
             </p>
           </div>
 
-          <div className="min-w-0">
-            <div className="card overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.35)]">
+          <div className="min-w-0 lg:col-span-6">
+            <div className="overflow-hidden rounded-3xl border border-white/10 bg-[linear-gradient(180deg,rgba(23,28,35,0.96),rgba(18,22,28,0.92))] p-4 shadow-[0_20px_80px_rgba(0,0,0,0.45)] md:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-3">
                 <span className="font-mono-data text-[11px] uppercase tracking-[0.18em] text-[var(--text-dim)]">
                   Sample contract preview
@@ -69,7 +70,7 @@ export default function Hero() {
                       </p>
                     </div>
                     <div className="border-t border-[var(--border)] pt-3">
-                      <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--accent)]">Synthesis</p>
+                      <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--accent-text)]">Synthesis</p>
                       <p className="mt-1 text-[13px] leading-6 text-[var(--text-muted)]">
                         The scope of use is the point to test before agreeing.
                       </p>

@@ -43,6 +43,10 @@ export function getDecision(reviewId: string, findingId: string): RedlineDecisio
   return stateFor(reviewId).decisions.get(findingId) ?? 'accepted';
 }
 
+export function hasDecision(reviewId: string, findingId: string): boolean {
+  return stateFor(reviewId).decisions.has(findingId);
+}
+
 export function setDecision(reviewId: string, findingId: string, decision: RedlineDecision): void {
   stateFor(reviewId).decisions.set(findingId, decision);
 }

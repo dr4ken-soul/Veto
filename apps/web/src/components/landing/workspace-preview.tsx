@@ -42,6 +42,10 @@ export default function WorkspacePreview() {
           description="The document pane and the intelligence pane stay in step, so every claim stays attached to the text."
         />
 
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href="/app?demo=sample" className="btn-secondary">Try the sample review</a>
+        </div>
+
         <div className="card overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-4 sm:px-6">
             <div className="flex flex-wrap gap-2">
@@ -49,7 +53,7 @@ export default function WorkspacePreview() {
               <Chip>Source span</Chip>
               <Chip>Confidence 0.86</Chip>
             </div>
-            <p className="font-mono-data text-[11px] text-[var(--text-dim)]">Sample NDA</p>
+            <p className="font-mono-data text-[11px] text-[var(--text-dim)]">Veto workspace, sample review · Sample NDA</p>
           </div>
 
           <div className="grid min-w-0 lg:grid-cols-2">
@@ -60,7 +64,7 @@ export default function WorkspacePreview() {
               <h3 className="font-display mt-4 text-xl leading-7">4. Intellectual Property and Residuals</h3>
               <p className="mt-4 text-[14px] leading-7 text-[var(--text-muted)]">
                 All intellectual property rights in Confidential Information remain with the disclosing party.{' '}
-                <span className="rounded-sm bg-[var(--accent-soft)] px-1 text-[var(--text)]">
+                <span className="rounded-sm border-l-2 border-[var(--accent)] bg-[rgba(217,74,58,0.08)] px-1 text-[var(--text)]">
                   The receiving party may use residuals, meaning information retained in unaided memory, for any purpose without restriction or payment, including developing competing products and services.
                 </span>
               </p>
@@ -74,7 +78,7 @@ export default function WorkspacePreview() {
                 <p className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--text-dim)]">
                   Adversarial stress test
                 </p>
-                <span className="font-mono-data text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
+                <span className="font-mono-data text-[10px] uppercase tracking-[0.14em] text-[var(--accent-text)]">
                   Stress test progress
                 </span>
               </div>
@@ -97,7 +101,7 @@ export default function WorkspacePreview() {
                   </dd>
                 </div>
                 <div className="border-t border-[var(--border)] pt-5">
-                  <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--accent)]">Synthesis</dt>
+                  <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--accent-text)]">Synthesis</dt>
                   <dd className="mt-2 text-[14px] leading-7 text-[var(--text-muted)]">
                     The scope of permitted use is the term worth testing and redlining here.
                   </dd>

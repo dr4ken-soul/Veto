@@ -67,7 +67,7 @@ export default function IntelligencePane({
   const status = mode === 'insufficient' ? 'insufficient' : mode;
 
   return (
-    <section aria-labelledby="intelligence-heading" className="flex min-w-0 flex-col">
+    <section aria-labelledby="intelligence-heading" className="flex min-w-0 flex-col xl:sticky xl:top-[88px]">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-4 sm:px-6">
         <div>
           <p className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--text-dim)]">
@@ -137,7 +137,7 @@ export default function IntelligencePane({
         {mode === 'analyzing' ? (
           <div className="entrance relative mt-4 overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--bg-soft)] p-5">
             <div aria-hidden="true" className="scan-line pointer-events-none absolute inset-x-0 top-0 h-16 bg-[var(--accent-soft)]" />
-            <p className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--accent)]">ANALYZING</p>
+            <p className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--accent-text)]">Analyzing clause…</p>
             <p className="mt-2 text-[14px] leading-7 text-[var(--text-muted)]">
               Testing the selected clause. Results stay attached to the source text.
             </p>
@@ -146,7 +146,7 @@ export default function IntelligencePane({
 
         {mode === 'error' ? (
           <div role="alert" className="mt-4 rounded-[10px] border border-[rgba(217,74,58,0.5)] bg-[var(--accent-soft)] p-5">
-            <p className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--accent)]">Error</p>
+            <p className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--accent-text)]">Error</p>
             <h3 className="font-display mt-2 text-xl leading-7">Analysis could not be completed</h3>
             <p className="mt-2 text-[14px] leading-7 text-[var(--text)]">{error ?? 'Analysis failed. Check the connection and retry.'}</p>
             {isNotConfigured ? (
@@ -170,7 +170,10 @@ export default function IntelligencePane({
           <div className="entrance mt-6 space-y-7">
             <div>
               <div className="flex flex-wrap gap-2">
-                <Chip tone="warning">Severity {severityLabel(finding.severity)}</Chip>
+                <Chip tone="warning">
+                  {finding.severity === 'high' || finding.severity === 'critical' ? 'High risk · ' : ''}
+                  Severity {severityLabel(finding.severity)}
+                </Chip>
                 <Chip tone="info">Confidence {finding.confidence.toFixed(2)}</Chip>
                 <Chip>{finding.riskType}</Chip>
                 {finding.requiresHumanReview ? <Chip tone="warning">Requires human review</Chip> : null}
@@ -187,15 +190,15 @@ export default function IntelligencePane({
               </div>
             ) : null}
 
-            <dl className="space-y-5">
-              <div>
-                <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--info)]">Your position</dt>
+            <dl className="mt-5 grid gap-4">
+              <div className="lens-card rounded-xl border border-white/10 bg-[#10161E] p-4">
+                               <dt className="font-mono-data text-[11px] uppercase tracking-[0.14em] text-[var(--info)]">Your position</dt>
                 <dd className="mt-2 text-[14px] leading-7 text-[var(--text-muted)]">
                   {finding.yourPosition || 'No explanation was returned for this lens.'}
                 </dd>
               </div>
-              <div>
-                <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--warning)]">
+              <div className="lens-card rounded-xl border border-white/10 bg-[#10161E] p-4" style={{ animationDelay: '120ms' }}>
+                                <dt className="font-mono-data text-[11px] uppercase tracking-[0.14em] text-[var(--warning)]">
                   Counterparty lens
                 </dt>
                 <dd className="mt-2 text-[14px] leading-7 text-[var(--text-muted)]">
@@ -203,8 +206,8 @@ export default function IntelligencePane({
                 </dd>
               </div>
               {!finding.insufficientEvidence ? (
-                <div className="border-t border-[var(--border)] pt-5">
-                  <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--accent)]">Synthesis</dt>
+                <div className="lens-card rounded-xl border border-[rgba(217,74,58,0.28)] bg-[rgba(217,74,58,0.08)] p-4" style={{ animationDelay: '300ms' }}>
+                  <dt className="font-mono-data text-[11px] uppercase tracking-[0.14em] text-[var(--accent-text)]">Synthesis</dt>
                   <dd className="mt-2 text-[14px] leading-7 text-[var(--text-muted)]">
                     {finding.synthesis || 'No synthesis was returned. Review the clause manually.'}
                   </dd>
@@ -253,7 +256,7 @@ export default function IntelligencePane({
                         type="button"
                         aria-pressed={activeSpanIndex === index}
                         onClick={() => onHighlightSpan(index)}
-                        className={`rounded-[10px] border px-4 py-3 text-left transition-colors duration-[var(--duration-base)] ${
+                        className={`w-full rounded-[10px] border px-4 py-3 text-left transition-colors duration-[var(--duration-base)] ${
                           activeSpanIndex === index
                             ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
                             : 'border-[var(--border)] bg-[var(--bg-elevated)] hover:border-[rgba(217,74,58,0.45)]'
@@ -271,9 +274,18 @@ export default function IntelligencePane({
               <div className="flex flex-wrap items-center gap-2">
                 <h4 className="text-[13px] font-medium text-[var(--text)]">Proposed redline</h4>
                 {redlineEdited ? (
-                  <span className="font-mono-data rounded-full border border-[rgba(143,183,201,0.45)] bg-[rgba(143,183,201,0.12)] px-3 py-1 text-[11px] text-[var(--info)]">
-                    Edited
-                  </span>
+                  <>
+                    <span className="font-mono-data rounded-full border border-[rgba(143,183,201,0.45)] bg-[rgba(143,183,201,0.12)] px-3 py-1 text-[11px] text-[var(--info)]">
+                      Edited
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onRedlineChange(finding.recommendedRedline.proposed)}
+                      className="font-mono-data rounded-full border border-[var(--border)] px-3 py-1 text-[11px] text-[var(--text-muted)] hover:text-[var(--text)]"
+                    >
+                      Revert to suggestion
+                    </button>
+                  </>
                 ) : null}
               </div>
               <p className="mt-2 text-xs leading-5 text-[var(--text-dim)]">

@@ -36,8 +36,8 @@ export default function Mechanism() {
           <div aria-hidden="true" className="absolute left-0 right-0 top-6 hidden h-px bg-white/10 md:block" />
           <ol className="relative grid gap-4 md:grid-cols-3">
           {steps.map((step) => (
-            <li key={step.number} className="card min-w-0 p-6 lg:p-7">
-              <p className="font-mono-data text-xs text-[var(--accent)]">{step.number}</p>
+            <li key={step.number} className="card min-w-0 p-6 transition-shadow duration-[var(--duration-base)] hover:shadow-[inset_0_1px_0_rgba(217,74,58,0.45)] md:p-7">
+              <p className="font-mono-data text-xs text-[var(--accent-text)]">{step.number}</p>
               <h3 className="font-display mt-6 text-[22px] leading-7 tracking-[-0.02em]">{step.title}</h3>
               <p className="mt-3 text-[14px] leading-7 text-[var(--text-muted)]">{step.body}</p>
             </li>

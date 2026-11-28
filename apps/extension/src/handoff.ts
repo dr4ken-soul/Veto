@@ -59,5 +59,5 @@ export function buildReviewUrl(contextId: string): string {
   if (!isSafeContextId(contextId)) {
     throw new Error('Refusing to build a review URL without a safe context id');
   }
-  return `${getWebBaseUrl()}${REVIEW_ROUTE_PREFIX}/${encodeURIComponent(contextId)}`;
+  return `${getWebBaseUrl()}/app?demo=sample&source=extension&context=${encodeURIComponent(contextId)}`;
 }

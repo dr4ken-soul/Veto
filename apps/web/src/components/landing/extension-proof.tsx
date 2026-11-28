@@ -43,7 +43,7 @@ export default function ExtensionProof() {
         <div className="card overflow-hidden">
           <div className="border-b border-[var(--border)] bg-[var(--bg-panel)] px-5 py-4 sm:px-6">
             <p className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--text-dim)]">
-              Mocked Google Docs toolbar
+              Mocked Google Docs integration
             </p>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--bg-soft)] px-4 py-3">
               <span className="font-display text-[15px] text-[var(--text-muted)]">Google Docs</span>
@@ -51,7 +51,7 @@ export default function ExtensionProof() {
                 <span className="font-mono-data text-[11px] text-[var(--text-dim)]">Sample NDA</span>
                 <a
                   href="/app?demo=sample&source=gdocs"
-                  className="inline-flex items-center justify-center rounded-full bg-[var(--accent)] px-3 py-1.5 text-xs font-medium text-[#140A09]"
+                  className="inline-flex items-center justify-center rounded-md bg-[var(--accent)] px-3 py-2 text-xs font-medium text-[#140A09]"
                 >
                   Review in Veto
                 </a>
@@ -89,11 +89,11 @@ export default function ExtensionProof() {
               id="extension-panel"
               role="tabpanel"
               aria-labelledby={`extension-tab-${active}`}
-              className="state-fade mt-5 min-w-0 rounded-lg border border-[var(--border)] bg-[var(--bg-panel)] p-5"
+              className="state-fade mt-5 ml-auto min-w-0 max-w-[420px] rounded-2xl border border-white/10 bg-[#121720] p-5"
             >
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-[15px] font-medium text-[var(--text)]">{selected.name}</h3>
-                <span className="font-mono-data text-[11px] text-[var(--accent)]">0{active + 1}</span>
+                <span className="font-mono-data text-[11px] text-[var(--accent-text)]">0{active + 1}</span>
               </div>
               <p className="mt-2 text-[13px] leading-6 text-[var(--text-muted)]">{selected.body}</p>
 
@@ -108,7 +108,7 @@ export default function ExtensionProof() {
                 <div className="mt-4 space-y-2 border-t border-[var(--border)] pt-3 text-[12px] leading-5 text-[var(--text-muted)]">
                   <p><span className="text-[var(--info)]">Your position:</span> the scope of use is narrow.</p>
                   <p><span className="text-[var(--warning)]">Counterparty lens:</span> residuals stay available.</p>
-                  <p><span className="text-[var(--accent)]">Synthesis:</span> test the permission.</p>
+                  <p><span className="text-[var(--accent-text)]">Synthesis:</span> test the permission.</p>
                 </div>
               ) : null}
             </div>

@@ -225,7 +225,7 @@ export default function ReviewWorkspacePage() {
 
   return (
     <WorkspaceShell reviewId={reviewId}>
-      <main id="main" className="mx-auto w-full max-w-[1600px] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+      <main id="main" className="mx-auto w-full max-w-[1600px] px-4 py-10 md:px-6 lg:py-14 xl:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">REVIEW WORKSPACE</p>
@@ -234,13 +234,18 @@ export default function ReviewWorkspacePage() {
               {documentData?.name} · {reviewId}
             </p>
           </div>
-          <a href={`/app/review/${encodeURIComponent(reviewId)}/export`} className="btn-secondary px-4 py-2 text-[13px]">
-            Review redlines before export
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <span role="status" className="font-mono-data rounded-full border border-[var(--border)] bg-[var(--bg-soft)] px-3 py-1 text-[11px] text-[var(--text)]">
+              {effectiveMode}
+            </span>
+            <a href={`/app/review/${encodeURIComponent(reviewId)}/export`} className="btn-secondary px-4 py-2 text-[13px]">
+              Export
+            </a>
+          </div>
         </div>
 
-        <div className="mt-8 grid min-w-0 overflow-hidden rounded-[16px] border border-[var(--border)] bg-[var(--bg-panel)] lg:grid-cols-2">
-          <div className="min-w-0 border-b border-[var(--border)] lg:border-b-0 lg:border-r">
+        <div className="mt-8 grid min-w-0 overflow-hidden rounded-[16px] border border-[var(--border)] bg-[var(--bg-panel)] xl:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+          <div className="min-w-0 border-b border-[var(--border)] xl:border-b-0 xl:border-r">
             {documentData ? (
               <DocumentPane
                 documentData={documentData}

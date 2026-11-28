@@ -42,7 +42,7 @@ function ClauseBody({
       <mark
         id="active-source-span"
         title={highlight.label}
-        className="rounded-sm bg-[var(--accent-soft)] px-1 text-[var(--text)] ring-1 ring-[var(--accent)]"
+        className="source-span-flash rounded-sm bg-[var(--accent-soft)] px-1 text-[var(--text)] outline outline-1 outline-[var(--accent)]"
       >
         {clause.text.slice(from, to)}
       </mark>
@@ -53,6 +53,16 @@ function ClauseBody({
 
 export default function DocumentPane({ documentData, selectedClauseId, onSelectClause, highlight }: DocumentPaneProps) {
   const selected = documentData.clauses.find((clause) => clause.id === selectedClauseId);
+  const clauseIds = documentData.clauses.map((clause) => clause.id);
+
+  function handleClauseKey(event: React.KeyboardEvent<HTMLButtonElement>, id: string) {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    const index = clauseIds.indexOf(id);
+    const next = event.key === 'ArrowDown' ? index + 1 : index - 1;
+    const target = clauseIds[Math.max(0, Math.min(clauseIds.length - 1, next))];
+    if (target) onSelectClause(target);
+  }
 
   return (
     <section aria-labelledby="document-heading" className="flex min-w-0 flex-col">
@@ -88,13 +98,19 @@ export default function DocumentPane({ documentData, selectedClauseId, onSelectC
                     aria-current={isSelected ? 'true' : undefined}
                     aria-pressed={isSelected}
                     onClick={() => onSelectClause(clause.id)}
-                    className={`w-full rounded-[10px] border px-4 py-3 text-left transition-colors duration-[var(--duration-base)] ${
+                    onKeyDown={(event) => handleClauseKey(event, clause.id)}
+                    className={`w-full border-b border-white/8 px-4 py-4 text-left transition-colors duration-[var(--duration-base)] sm:px-5 ${
                       isSelected
-                        ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
-                        : 'border-[var(--border)] bg-[var(--bg-elevated)] hover:border-[rgba(217,74,58,0.45)]'
+                        ? 'border-l-2 border-l-[var(--accent)] bg-[rgba(217,74,58,0.08)]'
+                        : 'hover:bg-white/[0.02]'
                     }`}
                   >
                     <span className="font-mono-data block text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                      {clause.riskLevel ? (
+                        <span aria-hidden="true" className={`mr-2 inline-block h-2 w-2 rounded-full ${
+                          clause.riskLevel === 'high' || clause.riskLevel === 'critical' ? 'bg-[var(--accent)]' : 'bg-[var(--warning)]'
+                        }`} />
+                      ) : null}
                       Clause {clause.index}
                       {clause.heading ? ` · ${clause.heading}` : ''}
                     </span>

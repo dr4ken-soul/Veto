@@ -7,8 +7,8 @@ const links = [
 
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--bg)]">
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-5 py-10 sm:px-8 lg:flex-row lg:items-start lg:justify-between lg:px-12">
+    <footer className="mt-16 border-t border-white/10 bg-[var(--bg)] pt-8">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
         <div className="min-w-0">
           <p className="font-display text-xl font-semibold tracking-[-0.04em]">Veto</p>
           <p className="font-mono-data mt-3 max-w-xl text-[11px] leading-6 text-[var(--text-dim)]">
@@ -30,6 +30,7 @@ export default function SiteFooter() {
           </p>
         </nav>
       </div>
+      <div className="mx-auto w-full max-w-[1280px] px-6 pb-8 text-[11px] text-[var(--text-dim)] md:px-8 lg:px-10">© 2026 Veto. Not legal advice.</div>
     </footer>
   );
 }

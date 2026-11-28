@@ -38,12 +38,12 @@ export default function ProvenanceCanvas() {
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.max(16, Math.min(38, Math.round((width * height) / 34000)));
+      const count = width < 768 ? 8 : Math.max(16, Math.min(38, Math.round((width * height) / 34000)));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.1,
-        vy: (Math.random() - 0.5) * 0.1,
+        vx: (Math.random() - 0.5) * 0.008,
+        vy: (Math.random() - 0.5) * 0.008,
         radius: 1.5 + Math.random() * 1.5,
       }));
     };
@@ -60,7 +60,7 @@ export default function ProvenanceCanvas() {
           const dy = a.y - b.y;
           const distance = Math.hypot(dx, dy);
           if (distance > LINK_DISTANCE) continue;
-          const alpha = (1 - distance / LINK_DISTANCE) * 0.38;
+          const alpha = (1 - distance / LINK_DISTANCE) * 0.35;
           ctx.strokeStyle = `rgba(${ACCENT}, ${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -71,7 +71,7 @@ export default function ProvenanceCanvas() {
 
       for (let i = 0; i < nodes.length; i += 1) {
         const node = nodes[i];
-        const pulse = 0.3 + 0.14 * Math.sin(time / 900 + i * 0.7);
+        const pulse = 0.25 + 0.1 * Math.sin(time / 900 + i * 0.7);
         ctx.fillStyle = `rgba(${ACCENT}, ${pulse.toFixed(3)})`;
         ctx.shadowBlur = 10;
         ctx.shadowColor = `rgba(${ACCENT}, 0.45)`;

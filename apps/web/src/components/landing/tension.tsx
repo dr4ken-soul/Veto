@@ -31,7 +31,7 @@ export default function Tension() {
         <div className="grid gap-4 md:grid-cols-3">
           {cards.map((card, index) => (
             <article key={card.title} className="card flex min-w-0 flex-col p-6 lg:p-7">
-              <p className="font-mono-data text-xs text-[var(--accent)]">0{index + 1}</p>
+              <p className="font-mono-data text-xs text-[var(--accent-text)]">0{index + 1}</p>
               <h3 className="font-display mt-6 text-[22px] leading-7 tracking-[-0.02em]">{card.title}</h3>
               <p className="mt-3 text-[14px] leading-7 text-[var(--text-muted)]">{card.body}</p>
             </article>
