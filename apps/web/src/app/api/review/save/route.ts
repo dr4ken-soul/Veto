@@ -4,6 +4,10 @@ import { getDocument, getSession } from '@/lib/store';
 
 export const runtime = 'nodejs';
 
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 204 });
+}
+
 export async function GET() {
   if (!isDatabaseConfigured()) {
     return NextResponse.json({ error: 'DATABASE_URL is not configured. Saving is optional and disabled.' }, { status: 503 });

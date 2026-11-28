@@ -3,7 +3,7 @@ import { Chip, SectionHeading } from './primitives';
 export default function RedlineProof() {
   return (
     <section id="redline" aria-labelledby="redline-title" className="border-b border-[var(--border)] bg-[var(--bg)]">
-      <div className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <div className="mx-auto w-full max-w-[1280px] px-5 py-20 md:py-24 sm:px-8 lg:px-12 lg:py-28">
         <SectionHeading
           id="redline-title"
           eyebrow="REDLINE AND EXPORT"

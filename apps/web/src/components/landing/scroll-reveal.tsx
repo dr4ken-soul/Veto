@@ -17,12 +17,10 @@ export default function ScrollReveal({ children, delay = 0, className = '' }: Pr
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
+          entry.target.classList.toggle('is-visible', entry.isIntersecting);
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
+      { threshold: 0.3 },
     );
     observer.observe(element);
     return () => observer.disconnect();

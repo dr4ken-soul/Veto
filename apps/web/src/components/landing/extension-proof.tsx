@@ -32,7 +32,7 @@ export default function ExtensionProof() {
 
   return (
     <section id="extension" aria-labelledby="extension-title" className="border-b border-[var(--border)] bg-[var(--bg-elevated)]">
-      <div className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <div className="mx-auto w-full max-w-[1280px] px-5 py-20 md:py-24 sm:px-8 lg:px-12 lg:py-28">
         <SectionHeading
           id="extension-title"
           eyebrow="EXTENSION"
@@ -40,7 +40,7 @@ export default function ExtensionProof() {
           description="A mocked Google Docs entry opens a side panel, so the clause in view is the clause under test."
         />
 
-        <div className="card overflow-hidden">
+        <div className="card grid overflow-hidden lg:grid-cols-2">
           <div className="border-b border-[var(--border)] bg-[var(--bg-panel)] px-5 py-4 sm:px-6">
             <p className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--text-dim)]">
               Mocked Google Docs integration
@@ -103,7 +103,7 @@ export default function ExtensionProof() {
                   <div className="scan-line h-full w-1/3 bg-[var(--accent)] opacity-60" />
                 </div>
               ) : null}
-              {selected.extra === 'findings' ? <div className="mt-4"><MockButton>Open in Veto</MockButton></div> : null}
+              {selected.extra === 'findings' ? <div className="mt-4"><a href="/app?demo=sample" className="btn-secondary px-4 py-2 text-xs">Open in Veto</a></div> : null}
               {selected.extra === 'detail' ? (
                 <div className="mt-4 space-y-2 border-t border-[var(--border)] pt-3 text-[12px] leading-5 text-[var(--text-muted)]">
                   <p><span className="text-[var(--info)]">Your position:</span> the scope of use is narrow.</p>

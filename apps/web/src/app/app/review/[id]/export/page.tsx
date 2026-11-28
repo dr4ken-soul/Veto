@@ -7,7 +7,11 @@ import { DISCLAIMER } from '@veto/shared';
 import { severityLabel } from '@/lib/provenance';
 import WorkspaceShell from '@/components/workspace/app-shell';
 import ReviewUnavailable from '@/components/workspace/unavailable';
-import DiffView from '@/components/workspace/diff-view';
+import dynamic from 'next/dynamic';
+
+const DiffView = dynamic(() => import('@/components/workspace/diff-view'), {
+  loading: () => <p className="text-sm text-[var(--text-muted)]">Loading diff…</p>,
+});
 import {
   getDecision,
   hasDecision,

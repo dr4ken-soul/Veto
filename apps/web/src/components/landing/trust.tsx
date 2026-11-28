@@ -22,7 +22,7 @@ const cards = [
 export default function Trust() {
   return (
     <section id="trust" aria-labelledby="trust-title" className="border-b border-[var(--border)] bg-[var(--bg-elevated)]">
-      <div className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <div className="mx-auto w-full max-w-[1280px] px-5 py-20 md:py-24 sm:px-8 lg:px-12 lg:py-28">
         <SectionHeading
           id="trust-title"
           eyebrow="TRUST"

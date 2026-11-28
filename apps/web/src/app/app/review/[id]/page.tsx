@@ -31,6 +31,7 @@ export default function ReviewWorkspacePage() {
   const [redlineEdited, setRedlineEdited] = useState(false);
   const [clearing, setClearing] = useState(false);
   const analysisSequence = useRef(0);
+  const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     if (!reviewId) {
@@ -120,9 +121,12 @@ export default function ReviewWorkspacePage() {
     setError(null);
     setNotice('');
     setHighlight(null);
+    const controller = new AbortController();
+    abortRef.current = controller;
     try {
       const response = await fetch('/api/analyze', {
         method: 'POST',
+        signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ reviewId, clauseId: selectedClauseId, redactText: redact }),
       });
@@ -150,11 +154,21 @@ export default function ReviewWorkspacePage() {
           : 'Stress test complete.',
       );
     } catch {
-      if (sequence !== analysisSequence.current) return;
+      if (controller.signal.aborted || sequence !== analysisSequence.current) return;
       setMode('error');
       setError('Analysis failed. Check the connection and retry.');
+    } finally {
+      if (abortRef.current === controller) abortRef.current = null;
     }
   }, [reviewId, selectedClauseId, redact, findings]);
+
+  const cancelAnalysis = useCallback(() => {
+    abortRef.current?.abort();
+    analysisSequence.current += 1;
+    setMode('idle');
+    setError(null);
+    setNotice('Analysis cancelled.');
+  }, []);
 
   function handleSelectClause(clauseId: string) {
     analysisSequence.current += 1;
@@ -269,6 +283,7 @@ export default function ReviewWorkspacePage() {
               activeSpanIndex={highlight?.index ?? null}
               onRedactChange={setRedact}
               onRun={() => void runAnalysis()}
+              onCancel={cancelAnalysis}
               onClear={() => void handleClear()}
               onRedlineChange={handleRedlineChange}
               onHighlightSpan={handleHighlightSpan}

@@ -9,7 +9,7 @@ import {
   MSG_OPEN_WEB,
   MSG_PANEL_READY,
 } from '../../src/messages';
-import { MOCK_FINDINGS, MOCK_NOTE } from './mock-findings';
+import { liveScan, ScanUnsupportedError } from '../../src/live-scan';
 import {
   panelReducer,
   selectedFinding,
@@ -162,17 +162,20 @@ export default function Panel() {
 
   useEffect(() => {
     if (state.kind !== 'scanning') return;
-    let current = 0;
-    const timer = window.setInterval(() => {
-      current = Math.min(100, current + 8);
-      dispatch({ type: 'PROGRESS', value: current });
-      if (current >= 100) {
-        window.clearInterval(timer);
-        dispatch({ type: 'SCAN_COMPLETE', findings: MOCK_FINDINGS });
-      }
-    }, 120);
-    return () => window.clearInterval(timer);
-  }, [state.kind, state.contextId]);
+    const controller = new AbortController();
+    liveScan(state.pageLabel, (value) => dispatch({ type: 'PROGRESS', value }), controller.signal)
+      .then((findings) => dispatch({ type: 'SCAN_COMPLETE', findings }))
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return;
+        const unsupported = error instanceof ScanUnsupportedError;
+        dispatch({
+          type: 'SCAN_FAILED',
+          reason: unsupported ? 'unsupported' : 'failed',
+          message: error instanceof Error ? error.message : 'The live scan could not finish.',
+        });
+      });
+    return () => controller.abort();
+  }, [state.kind, state.contextId, state.pageLabel]);
 
   function startScan() {
     setActionMessage(null);
@@ -243,7 +246,7 @@ export default function Panel() {
                 Scan this contract
               </button>
             </div>
-            <p className="micro">{MOCK_NOTE}</p>
+            <p className="micro">Live analysis. Contract text is sent to the configured provider only when you scan.</p>
           </section>
         )}
 
@@ -252,7 +255,7 @@ export default function Panel() {
             <h1 className="section-title" id="scan-heading">
               Scanning clauses
             </h1>
-            <p className="lede">{state.pageLabel}. This is a mocked scan with bundled findings.</p>
+            <p className="lede">{state.pageLabel}. Live analysis of the text on this page.</p>
             <div
               className="progress"
               role="progressbar"
@@ -296,7 +299,7 @@ export default function Panel() {
                 />
               ))}
             </ul>
-            <p className="micro">{MOCK_NOTE}</p>
+            <p className="micro">Live analysis. Contract text is sent to the configured provider only when you scan.</p>
           </section>
         )}
 
@@ -359,7 +362,7 @@ export default function Panel() {
 
                 <section className="provenance-section" aria-labelledby="provenance-heading">
                   <h2 id="provenance-heading">Provenance</h2>
-                  <p className="micro">Grounded in the bundled contract text shown below.</p>
+                  <p className="micro">Grounded in the page text you scanned.</p>
                   <ProvenanceList finding={finding} />
                 </section>
 
@@ -374,7 +377,7 @@ export default function Panel() {
                     <p>{finding.recommendedRedline.rationale}</p>
                   </div>
                 </details>
-                <p className="micro">{MOCK_NOTE}</p>
+                <p className="micro">Live analysis. Contract text is sent to the configured provider only when you scan.</p>
               </article>
             );
           })()}
@@ -400,7 +403,7 @@ export default function Panel() {
                 Back
               </button>
             </div>
-            <p className="micro">{MOCK_NOTE}</p>
+            <p className="micro">Live analysis. Contract text is sent to the configured provider only when you scan.</p>
           </section>
         )}
       </main>

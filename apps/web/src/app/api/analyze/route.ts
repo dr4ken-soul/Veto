@@ -4,6 +4,10 @@ import { findReferences } from '@/lib/references';
 import { getDocument, getSession, updateSession } from '@/lib/store';
 
 export const runtime = 'nodejs';
+
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 204 });
+}
 export const maxDuration = 60;
 
 export async function POST(request: Request) {

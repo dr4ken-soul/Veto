@@ -25,7 +25,7 @@ export default function Mechanism() {
       aria-labelledby="mechanism-title"
       className="border-b border-[var(--border)] bg-[var(--bg-elevated)]"
     >
-      <div className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <div className="mx-auto w-full max-w-[1280px] px-5 py-20 md:py-24 sm:px-8 lg:px-12 lg:py-28">
         <SectionHeading
           id="mechanism-title"
           eyebrow="MECHANISM"
@@ -34,10 +34,10 @@ export default function Mechanism() {
         />
         <div className="pointer-events-none relative">
           <div aria-hidden="true" className="absolute left-0 right-0 top-6 hidden h-px bg-white/10 md:block" />
-          <ol className="relative grid gap-4 md:grid-cols-3">
+          <ol className="relative mt-12 grid gap-5 md:grid-cols-3">
           {steps.map((step) => (
             <li key={step.number} className="card min-w-0 p-6 transition-shadow duration-[var(--duration-base)] hover:shadow-[inset_0_1px_0_rgba(217,74,58,0.45)] md:p-7">
-              <p className="font-mono-data text-xs text-[var(--accent-text)]">{step.number}</p>
+              <p className="font-mono-data text-xs tracking-[0.18em] text-[var(--accent-text)]">{step.number}</p>
               <h3 className="font-display mt-6 text-[22px] leading-7 tracking-[-0.02em]">{step.title}</h3>
               <p className="mt-3 text-[14px] leading-7 text-[var(--text-muted)]">{step.body}</p>
             </li>

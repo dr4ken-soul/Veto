@@ -20,6 +20,7 @@ type IntelligencePaneProps = {
   activeSpanIndex: number | null;
   onRedactChange: (value: boolean) => void;
   onRun: () => void;
+  onCancel: () => void;
   onClear: () => void;
   onRedlineChange: (value: string) => void;
   onHighlightSpan: (index: number) => void;
@@ -59,6 +60,7 @@ export default function IntelligencePane({
   activeSpanIndex,
   onRedactChange,
   onRun,
+  onCancel,
   onClear,
   onRedlineChange,
   onHighlightSpan,
@@ -116,6 +118,11 @@ export default function IntelligencePane({
           <button type="button" className="btn-primary" onClick={onRun} disabled={!selectedClause || mode === 'analyzing'}>
             {mode === 'analyzing' ? 'Running stress test...' : 'Run stress test'}
           </button>
+          {mode === 'analyzing' ? (
+            <button type="button" className="btn-secondary" onClick={onCancel}>
+              Cancel
+            </button>
+          ) : null}
           {!selectedClause ? (
             <p className="text-xs text-[var(--text-dim)]">Select a clause to run a stress test.</p>
           ) : null}

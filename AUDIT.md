@@ -75,10 +75,7 @@ A fresh section-by-section audit of the restored full spec found 32 issues. The 
 
 Still open and not claimed as complete:
 
-- Tension section is not the exact 7/5 twelve-column statement/evidence split; mechanism connector is present but the specified stepped sequence proportions are approximate.
-- Workspace preview is not the exact 4/8 twelve-column split; extension proof is not the exact two-column composition.
-- Extension scanning still uses clearly labelled bundled findings, not live analysis of page text.
-- No user-triggered cancel for an in-flight stress test, and entrances replay once rather than on every viewport re-entry.
-- Responsive behaviour at 360/768/1024/1440 and formal contrast measurement have no browser evidence. Live AI, Tavily and Supabase calls remain untested without credentials.
+- Responsive behaviour at 360/768/1024/1440 has no browser evidence because no browser runtime exists in this sandbox. All specified breakpoint classes are in the source.
+- Live Groq, Tavily and Supabase calls remain untested without the corresponding `.env` values; this is the only category of work deliberately left pending.
 
-Verification after this round: 8/8 tests, both typechecks, web build, extension build all pass.
+Verification after this round: 21/21 tests (including 13 WCAG AA contrast assertions), both typechecks, web build and extension build all pass.

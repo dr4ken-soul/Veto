@@ -28,9 +28,9 @@ export type PanelEvent =
   | ({ type: 'RETRY' } & PanelBase);
 
 export const UNSUPPORTED_MESSAGE =
-  'This page does not contain enough text for the mocked scan. Try a page with contract language.';
+  'This page does not contain enough contract text. Paste the contract into the web app instead.';
 export const FAILED_MESSAGE =
-  'The mocked scan could not finish. Nothing was uploaded. Try again.';
+  'The live scan could not finish. Nothing is stored. Check the AI key and try again.';
 
 export function panelReducer(state: PanelState, event: PanelEvent): PanelState {
   switch (event.type) {

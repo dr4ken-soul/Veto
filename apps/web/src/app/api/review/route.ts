@@ -6,6 +6,10 @@ import type { ContractDocument } from '@veto/shared';
 
 export const runtime = 'nodejs';
 
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 204 });
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();

@@ -34,19 +34,21 @@ export default function WorkspacePreview() {
       aria-labelledby="workspace-title"
       className="border-b border-[var(--border)] bg-[var(--bg)]"
     >
-      <div className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-        <SectionHeading
-          id="workspace-title"
-          eyebrow="WORKSPACE"
-          title="One selected clause. One complete picture."
-          description="The document pane and the intelligence pane stay in step, so every claim stays attached to the text."
-        />
-
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a href="/app?demo=sample" className="btn-secondary">Try the sample review</a>
-        </div>
-
-        <div className="card overflow-hidden">
+      <div className="mx-auto w-full max-w-[1280px] px-5 py-20 md:py-24 sm:px-8 lg:px-12 lg:py-28">
+        <div className="grid min-w-0 gap-8 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-4">
+            <SectionHeading
+              id="workspace-title"
+              eyebrow="WORKSPACE"
+              title="One selected clause. One complete picture."
+              description="The document pane and the intelligence pane stay in step, so every claim stays attached to the text."
+            />
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="/app?demo=sample" className="btn-secondary">Try the sample review</a>
+            </div>
+          </div>
+          <div className="min-w-0 lg:col-span-8">
+          <div className="card overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-4 sm:px-6">
             <div className="flex flex-wrap gap-2">
               <Chip>Clause 4.2</Chip>
@@ -56,7 +58,7 @@ export default function WorkspacePreview() {
             <p className="font-mono-data text-[11px] text-[var(--text-dim)]">Veto workspace, sample review · Sample NDA</p>
           </div>
 
-          <div className="grid min-w-0 lg:grid-cols-2">
+          <div className="grid min-w-0 xl:grid-cols-[1.15fr_0.85fr] xl:min-h-[420px]">
             <div className="min-w-0 border-b border-[var(--border)] p-5 sm:p-6 lg:border-b-0 lg:border-r">
               <p className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--text-dim)]">
                 Selected clause
@@ -87,13 +89,13 @@ export default function WorkspacePreview() {
               </div>
               <dl className="mt-5 space-y-5">
                 <div>
-                  <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--info)]">Your position</dt>
+                  <dt className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--info)]">Your position</dt>
                   <dd className="mt-2 text-[14px] leading-7 text-[var(--text-muted)]">
                     The residuals permission may allow use beyond the purpose of the exchange.
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--warning)]">
+                  <dt className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--warning)]">
                     Counterparty lens
                   </dt>
                   <dd className="mt-2 text-[14px] leading-7 text-[var(--text-muted)]">
@@ -101,7 +103,7 @@ export default function WorkspacePreview() {
                   </dd>
                 </div>
                 <div className="border-t border-[var(--border)] pt-5">
-                  <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--accent-text)]">Synthesis</dt>
+                  <dt className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--accent-text)]">Synthesis</dt>
                   <dd className="mt-2 text-[14px] leading-7 text-[var(--text-muted)]">
                     The scope of permitted use is the term worth testing and redlining here.
                   </dd>
@@ -109,7 +111,9 @@ export default function WorkspacePreview() {
               </dl>
             </div>
           </div>
+          </div>
         </div>
+      </div>
       </div>
     </section>
   );
