@@ -1,6 +1,6 @@
 # Veto specification audit
 
-Audit date: 2026-11-28. Source of truth: the full `.md` documents supplied by the user in this topic. The repo copies are shortened reconstructions, so they are not the authority for exact copy.
+Audit date: 2026-11-28. Source of truth: the full `.md` documents supplied by the user in this topic. The originally pushed repo copies were shortened reconstructions; they have now been replaced with the exact attached files, all ten of which are present at the repo root.
 
 ## Frontend spec, section by section
 

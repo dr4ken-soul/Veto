@@ -1,5 +1,7 @@
 # Veto
 
+Authoritative product and design rules are the full `.md` files at the repo root: `FRONTEND_SPEC.md`, `APP_BLUEPRINT.md`, `BUILD_GUIDE.md`, `CLAUDE.md`, plus the supplied skill and guide files. `AUDIT.md` records spec compliance and open gaps.
+
 Veto stress-tests contract clauses before signing. It shows two adversarial lenses, grounded provenance, confidence and a redline draft that the user reviews before export.
 
 Veto is not legal advice.
