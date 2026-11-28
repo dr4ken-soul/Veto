@@ -28,7 +28,7 @@ Veto uses Groq by default through its OpenAI-compatible endpoint.
 
 - `AI_PROVIDER=groq`
 - `AI_BASE_URL=https://api.groq.com/openai/v1`
-- `AI_MODEL=llama-3.3-70b-versatile`
+- `AI_MODEL=openai/gpt-oss-20b`
 - `AI_API_KEY` is your Groq key, set locally or in the Vercel project environment. Never commit it.
 
 `AI_PROVIDER=openai` also works. A custom OpenAI-compatible endpoint needs its own `AI_BASE_URL` and `AI_MODEL`.

@@ -19,7 +19,7 @@ describe('AI provider configuration', () => {
     expect(resolveProviderConfig()).toEqual({
       id: 'groq',
       base: 'https://api.groq.com/openai/v1',
-      model: 'llama-3.3-70b-versatile',
+      model: 'openai/gpt-oss-20b',
     });
   });
 

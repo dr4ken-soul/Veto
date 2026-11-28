@@ -16,7 +16,7 @@ Set these lines, then save and restart `npm run dev`:
 ```text
 AI_PROVIDER=groq
 AI_BASE_URL=https://api.groq.com/openai/v1
-AI_MODEL=llama-3.3-70b-versatile
+AI_MODEL=openai/gpt-oss-20b
 AI_API_KEY=              # your Groq key
 REFERENCE_INDEX_URL=https://api.tavily.com/search
 REFERENCE_INDEX_API_KEY= # your Tavily key

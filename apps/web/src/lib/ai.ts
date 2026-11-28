@@ -30,7 +30,7 @@ export interface ProviderConfig {
 export function resolveProviderConfig(): ProviderConfig {
   const id = (process.env.AI_PROVIDER || 'groq').trim().toLowerCase();
   if (id === 'groq') {
-    return { id, base: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile' };
+    return { id, base: 'https://api.groq.com/openai/v1', model: 'openai/gpt-oss-20b' };
   }
   if (id === 'openai') {
     return { id, base: 'https://api.openai.com/v1', model: 'gpt-4o-mini' };
