@@ -20,6 +20,26 @@ cp apps/web/.env.example apps/web/.env
 npm run dev
 ```
 
+## Live AI
+
+Veto uses Groq by default through its OpenAI-compatible endpoint.
+
+- `AI_PROVIDER=groq`
+- `AI_BASE_URL=https://api.groq.com/openai/v1`
+- `AI_MODEL=llama-3.3-70b-versatile`
+- `AI_API_KEY` is your Groq key, set locally or in the Vercel project environment. Never commit it.
+
+`AI_PROVIDER=openai` also works. A custom OpenAI-compatible endpoint needs its own `AI_BASE_URL` and `AI_MODEL`.
+
+## Optional environment values
+
+Leave every optional value blank until you choose a provider. Veto works without them.
+
+- `REFERENCE_INDEX_URL` and `REFERENCE_INDEX_API_KEY`: an optional external evidence service for retrieved reference spans. Options include a search API such as Tavily (https://app.tavily.com) or a vector index such as Pinecone (https://app.pinecone.io). With no provider, findings use only contract source spans.
+- `DATABASE_URL`: optional opt-in persistence. Options include Neon (https://console.neon.tech/signup) or Supabase (https://supabase.com/dashboard). With no provider, sessions stay in memory and contracts are not stored.
+- `STORAGE_BUCKET`: optional object storage for saved exports, for example Cloudflare R2 (https://dash.cloudflare.com). With no provider, exports are produced in the browser.
+- `EXTENSION_ALLOWED_ORIGINS`: optional allowlist for the extension handoff. Blank uses the configured web app URL.
+
 ## Checks
 
 ```bash

@@ -3,7 +3,7 @@ import { validateFinding } from './provenance';
 
 export class AiNotConfiguredError extends Error {
   constructor() {
-    super('Live analysis is not configured. Set AI_API_KEY in apps/web/.env to enable the stress test.');
+    super('Live analysis is not configured. Set AI_API_KEY to your Groq key in apps/web/.env or in the Vercel project environment to enable the stress test.');
     this.name = 'AiNotConfiguredError';
   }
 }
@@ -20,6 +20,26 @@ export interface AnalyzeInput {
   redactText?: boolean;
 }
 
+export interface ProviderConfig {
+  id: string;
+  base: string;
+  model: string;
+}
+
+export function resolveProviderConfig(): ProviderConfig {
+  const id = (process.env.AI_PROVIDER || 'groq').trim().toLowerCase();
+  if (id === 'groq') {
+    return { id, base: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile' };
+  }
+  if (id === 'openai') {
+    return { id, base: 'https://api.openai.com/v1', model: 'gpt-4o-mini' };
+  }
+  if (process.env.AI_BASE_URL) {
+    return { id, base: process.env.AI_BASE_URL, model: process.env.AI_MODEL || '' };
+  }
+  throw new Error(`Unsupported AI_PROVIDER "${id}". Use groq or openai, or set AI_BASE_URL for an OpenAI-compatible endpoint.`);
+}
+
 const SYSTEM = `You are Veto, a contract clause stress tester. You are not a lawyer and you do not give legal advice.
 Return only a JSON object with this shape:
 {"title":string,"riskType":string,"severity":"low"|"medium"|"high"|"critical","confidence":number between 0 and 1,"yourPosition":string,"counterpartyLens":string,"synthesis":string,"recommendedRedline":{"original":string,"proposed":string,"rationale":string},"provenance":[{"sourceType":"contract","text":string,"label":string}],"requiresHumanReview":boolean}
@@ -28,12 +48,10 @@ Rules: quote provenance.text verbatim from the clause text provided using a span
 export async function analyseClause(input: AnalyzeInput): Promise<ClauseFinding> {
   const key = process.env.AI_API_KEY;
   if (!key) throw new AiNotConfiguredError();
-  const provider = process.env.AI_PROVIDER || 'openai';
-  if (provider !== 'openai') {
-    throw new Error(`Unsupported AI_PROVIDER "${provider}". Use openai for an OpenAI-compatible chat completions endpoint.`);
-  }
-  const base = (process.env.AI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
-  const model = process.env.AI_MODEL || 'gpt-4o-mini';
+  const config = resolveProviderConfig();
+  const base = (process.env.AI_BASE_URL || config.base).replace(/\/$/, '');
+  const model = process.env.AI_MODEL || config.model;
+  if (!model) throw new Error('Set AI_MODEL for the configured AI_BASE_URL before running a stress test.');
   const clauseText = input.redactText ? redact(input.clause.text) : input.clause.text;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 60000);
