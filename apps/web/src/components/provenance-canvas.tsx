@@ -69,8 +69,36 @@ export default function ProvenanceCanvas() {
         }
       }
 
+      // Provenance packets travel along a few live connections so motion is legible.
+      let packets = 0;
+      for (let i = 0; i < nodes.length && packets < 6; i += 1) {
+        for (let j = i + 1; j < nodes.length && packets < 6; j += 1) {
+          const a = nodes[i];
+          const b = nodes[j];
+          if (Math.hypot(a.x - b.x, a.y - b.y) > LINK_DISTANCE) continue;
+          if ((i * 7 + j * 3) % 9 !== 0) continue;
+          const t = ((time / 2600) + (i + j) * 0.11) % 1;
+          ctx.fillStyle = `rgba(${ACCENT}, 0.55)`;
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = `rgba(${ACCENT}, 0.5)`;
+          ctx.beginPath();
+          ctx.arc(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, 2.4, 0, Math.PI * 2);
+          ctx.fill();
+          packets += 1;
+        }
+      }
+      ctx.shadowBlur = 0;
+
       for (let i = 0; i < nodes.length; i += 1) {
         const node = nodes[i];
+        if (i % 3 === 0) {
+          const phase = ((time / 1800) + i * 0.17) % 1;
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = `rgba(${ACCENT}, ${(0.3 * (1 - phase)).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, node.radius + phase * 14, 0, Math.PI * 2);
+          ctx.stroke();
+        }
         const pulse = 0.38 + 0.16 * Math.sin(time / 900 + i * 0.7);
         ctx.fillStyle = `rgba(${ACCENT}, ${pulse.toFixed(3)})`;
         ctx.shadowBlur = 10;

@@ -73,6 +73,8 @@ All implemented surfaces now match the specified structure and locked copy, with
 
 A fresh section-by-section audit of the restored full spec found 32 issues. The following were fixed in code: accessible accent text colour (the original vermilion failed AA as small text on dark panels), z-index tokens and hero overlay, focus ring and radius tokens, fixed transparent-to-solid nav with active underline and focus-trapped dialog, hero grid and exact copy styling, canvas fallback/drift/opacity/mobile node count, workspace preview labels/action/selection treatment, extension proof labels and panel sizing, redline diff colours and Export CTA, trust note box, final CTA and footer, dashboard header/labels/dropzone, workspace status pill/Export/xl grid/sticky pane, document rows with risk dots and arrow keys, lens cards/synthesis/revert control, provenance flash and High risk copy, export gate and privacy disclosure, extension copy/sticky header/footer/progress, handoff URL that lands on a working sample review, and a route error boundary.
 
+The hero canvas is a Canvas 2D provenance field with drifting nodes, linked traces, travelling provenance packets, pulsing rings and a sweeping trace, with a static reduced-motion path. It contains no text or logos, per the spec asset brief.
+
 Still open and not claimed as complete:
 
 - Responsive behaviour at 360/768/1024/1440 has no browser evidence because no browser runtime exists in this sandbox. All specified breakpoint classes are in the source.
