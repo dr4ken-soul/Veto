@@ -1,0 +1,35 @@
+import { NextResponse } from 'next/server';
+import { analyseClause, AiNotConfiguredError } from '@/lib/ai';
+import { getDocument, getSession, updateSession } from '@/lib/store';
+
+export const runtime = 'nodejs';
+export const maxDuration = 60;
+
+export async function POST(request: Request) {
+  try {
+    const body = await request.json();
+    const reviewId = String(body.reviewId ?? '');
+    const clauseId = String(body.clauseId ?? '');
+    const document = getDocument(reviewId);
+    const session = getSession(reviewId);
+    if (!document || !session) {
+      return NextResponse.json({ error: 'Review unavailable. Start a new review and try again.' }, { status: 404 });
+    }
+    const clause = document.clauses.find((c) => c.id === clauseId);
+    if (!clause) {
+      return NextResponse.json({ error: 'Select a clause from the document and try again.' }, { status: 400 });
+    }
+    updateSession(reviewId, { status: 'analyzing', selectedClauseId: clauseId });
+    const finding = await analyseClause({ document, clause, redactText: Boolean(body.redactText) });
+    const current = getSession(reviewId)!;
+    const findings = [...current.findings.filter((f) => f.clauseId !== clauseId), finding];
+    const next = updateSession(reviewId, { status: 'complete', findings, selectedClauseId: clauseId });
+    return NextResponse.json({ finding, session: next });
+  } catch (error) {
+    if (error instanceof AiNotConfiguredError) {
+      return NextResponse.json({ error: error.message }, { status: 503 });
+    }
+    const message = error instanceof Error ? error.message : 'Analysis failed. Check the connection and retry.';
+    return NextResponse.json({ error: message }, { status: 502 });
+  }
+}

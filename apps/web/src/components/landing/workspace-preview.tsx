@@ -1,0 +1,71 @@
+import { Chip, SectionHeading } from './primitives';
+
+export default function WorkspacePreview() {
+  return (
+    <section id="workspace" aria-labelledby="workspace-title" className="border-b border-[var(--border)] bg-[var(--bg)]">
+      <div className="mx-auto w-full max-w-[1200px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <SectionHeading
+          id="workspace-title"
+          eyebrow="WORKSPACE"
+          title="One selected clause. One complete picture."
+          description="The document pane and the intelligence pane stay in step, so every claim stays attached to the text."
+        />
+
+        <div className="card overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-4 sm:px-6">
+            <div className="flex flex-wrap gap-2">
+              <Chip>Clause 4.2</Chip>
+              <Chip>Source span</Chip>
+              <Chip>Confidence 0.86</Chip>
+            </div>
+            <p className="font-mono-data text-[11px] text-[var(--text-dim)]">Sample NDA</p>
+          </div>
+
+          <div className="grid min-w-0 lg:grid-cols-2">
+            <div className="min-w-0 border-b border-[var(--border)] p-5 sm:p-6 lg:border-b-0 lg:border-r">
+              <p className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--text-dim)]">
+                Selected clause
+              </p>
+              <h3 className="font-display mt-4 text-xl leading-7">4. Intellectual Property and Residuals</h3>
+              <p className="mt-4 text-[14px] leading-7 text-[var(--text-muted)]">
+                All intellectual property rights in Confidential Information remain with the disclosing party.{' '}
+                <span className="rounded-sm bg-[var(--accent-soft)] px-1 text-[var(--text)]">
+                  The receiving party may use residuals, meaning information retained in unaided memory, for any purpose without restriction or payment, including developing competing products and services.
+                </span>
+              </p>
+              <p className="font-mono-data mt-5 text-[11px] text-[var(--text-dim)]">
+                Illustrative analysis of the sample contract.
+              </p>
+            </div>
+
+            <div className="min-w-0 p-5 sm:p-6">
+              <p className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--text-dim)]">
+                Adversarial stress test
+              </p>
+              <dl className="mt-5 space-y-5">
+                <div>
+                  <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--info)]">Your position</dt>
+                  <dd className="mt-2 text-[14px] leading-7 text-[var(--text-muted)]">
+                    The residuals permission may allow use beyond the purpose of the exchange.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--warning)]">Counterparty lens</dt>
+                  <dd className="mt-2 text-[14px] leading-7 text-[var(--text-muted)]">
+                    The clause may be read as preserving freedom to work from information held in memory.
+                  </dd>
+                </div>
+                <div className="border-t border-[var(--border)] pt-5">
+                  <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--accent)]">Synthesis</dt>
+                  <dd className="mt-2 text-[14px] leading-7 text-[var(--text-muted)]">
+                    The scope of permitted use is the term worth testing and redlining here.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
