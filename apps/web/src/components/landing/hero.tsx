@@ -3,9 +3,9 @@ import { Chip } from './primitives';
 
 export default function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden border-b border-[var(--border)]">
+    <section id="top" aria-labelledby="hero-title" className="relative isolate min-h-[92svh] overflow-hidden border-b border-[var(--border)]">
       <ProvenanceCanvas />
-      <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 pb-20 pt-16 sm:px-8 lg:px-12 lg:pb-28 lg:pt-24">
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-20 pt-16 sm:px-8 lg:px-12 lg:pb-28 lg:pt-24">
         <div className="grid min-w-0 gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16">
           <div className="min-w-0">
             <p className="eyebrow">ADVERSARIAL CONTRACT REVIEW</p>
@@ -35,9 +35,11 @@ export default function Hero() {
             <div className="card overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.35)]">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-3">
                 <span className="font-mono-data text-[11px] uppercase tracking-[0.18em] text-[var(--text-dim)]">
-                  Sample workspace
+                  Sample contract preview
                 </span>
-                <Chip>Illustrative</Chip>
+                <span className="font-mono-data rounded-full border border-[rgba(217,74,58,0.35)] bg-[rgba(217,74,58,0.12)] px-3 py-1 text-[10px] tracking-[0.12em] uppercase text-[#F0A39A]">
+                  Live stress test
+                </span>
               </div>
               <div className="grid gap-0 sm:grid-cols-2">
                 <div className="min-w-0 border-b border-[var(--border)] p-5 sm:border-b-0 sm:border-r">

@@ -25,14 +25,16 @@ export default function Mechanism() {
       aria-labelledby="mechanism-title"
       className="border-b border-[var(--border)] bg-[var(--bg-elevated)]"
     >
-      <div className="mx-auto w-full max-w-[1200px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <div className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
         <SectionHeading
           id="mechanism-title"
           eyebrow="MECHANISM"
           title="Run an adversarial stress test"
           description="Three passes. One defensible redline."
         />
-        <ol className="grid gap-4 md:grid-cols-3">
+        <div className="pointer-events-none relative">
+          <div aria-hidden="true" className="absolute left-0 right-0 top-6 hidden h-px bg-white/10 md:block" />
+          <ol className="relative grid gap-4 md:grid-cols-3">
           {steps.map((step) => (
             <li key={step.number} className="card min-w-0 p-6 lg:p-7">
               <p className="font-mono-data text-xs text-[var(--accent)]">{step.number}</p>
@@ -40,7 +42,8 @@ export default function Mechanism() {
               <p className="mt-3 text-[14px] leading-7 text-[var(--text-muted)]">{step.body}</p>
             </li>
           ))}
-        </ol>
+          </ol>
+        </div>
         <p className="font-mono-data mt-8 text-xs leading-6 text-[var(--text-dim)]">
           Every finding carries its source span. You decide what changes before export.
         </p>

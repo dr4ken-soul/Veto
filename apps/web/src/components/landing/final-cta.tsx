@@ -1,7 +1,7 @@
 export default function FinalCta() {
   return (
     <section id="start" aria-labelledby="final-cta-title" className="relative isolate overflow-hidden bg-[var(--bg)]">
-      <div className="mx-auto w-full max-w-[1200px] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+      <div className="mx-auto w-full max-w-[1280px] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
         <div className="max-w-3xl">
           <p className="eyebrow">START A REVIEW</p>
           <h2

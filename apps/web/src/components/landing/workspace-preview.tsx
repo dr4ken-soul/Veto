@@ -1,9 +1,40 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
 import { Chip, SectionHeading } from './primitives';
 
 export default function WorkspacePreview() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const element = sectionRef.current;
+    if (!element) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="workspace" aria-labelledby="workspace-title" className="border-b border-[var(--border)] bg-[var(--bg)]">
-      <div className="mx-auto w-full max-w-[1200px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section
+      ref={sectionRef}
+      id="workspace"
+      aria-labelledby="workspace-title"
+      className="border-b border-[var(--border)] bg-[var(--bg)]"
+    >
+      <div className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
         <SectionHeading
           id="workspace-title"
           eyebrow="WORKSPACE"
@@ -39,9 +70,17 @@ export default function WorkspacePreview() {
             </div>
 
             <div className="min-w-0 p-5 sm:p-6">
-              <p className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--text-dim)]">
-                Adversarial stress test
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="font-mono-data text-[11px] uppercase tracking-[0.16em] text-[var(--text-dim)]">
+                  Adversarial stress test
+                </p>
+                <span className="font-mono-data text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
+                  Stress test progress
+                </span>
+              </div>
+              <div aria-hidden="true" className="mt-4 h-1 overflow-hidden rounded-full bg-[var(--bg-soft)]">
+                <div className={inView ? 'preview-progress is-running' : 'preview-progress'} />
+              </div>
               <dl className="mt-5 space-y-5">
                 <div>
                   <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--info)]">Your position</dt>
@@ -50,7 +89,9 @@ export default function WorkspacePreview() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--warning)]">Counterparty lens</dt>
+                  <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--warning)]">
+                    Counterparty lens
+                  </dt>
                   <dd className="mt-2 text-[14px] leading-7 text-[var(--text-muted)]">
                     The clause may be read as preserving freedom to work from information held in memory.
                   </dd>

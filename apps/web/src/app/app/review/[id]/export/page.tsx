@@ -208,7 +208,7 @@ export default function ExportPage() {
   if (loadState === 'loading') {
     return (
       <WorkspaceShell>
-        <main id="main" className="mx-auto w-full max-w-[1400px] px-5 py-16 sm:px-8 lg:px-12">
+        <main id="main" className="mx-auto w-full max-w-[1600px] px-5 py-16 sm:px-8 lg:px-12">
           <p role="status" aria-live="polite" className="font-mono-data text-[12px] text-[var(--text-muted)]">
             Loading review...
           </p>
@@ -220,7 +220,7 @@ export default function ExportPage() {
   if (loadState === 'unavailable' || loadState === 'error') {
     return (
       <WorkspaceShell>
-        <main id="main" className="mx-auto w-full max-w-[1400px] px-5 py-16 sm:px-8 lg:px-12">
+        <main id="main" className="mx-auto w-full max-w-[1600px] px-5 py-16 sm:px-8 lg:px-12">
           <ReviewUnavailable message={loadError ?? undefined} />
         </main>
       </WorkspaceShell>
@@ -229,7 +229,7 @@ export default function ExportPage() {
 
   return (
     <WorkspaceShell reviewId={reviewId}>
-      <main id="main" className="mx-auto w-full max-w-[1400px] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+      <main id="main" className="mx-auto w-full max-w-[1600px] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
         <p className="eyebrow">EXPORT</p>
         <h1 className="font-display mt-3 text-3xl leading-tight tracking-[-0.03em] sm:text-4xl">
           Review redlines before export

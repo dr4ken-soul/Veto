@@ -204,7 +204,7 @@ export default function ReviewWorkspacePage() {
   if (loadState === 'loading') {
     return (
       <WorkspaceShell>
-        <main id="main" className="mx-auto w-full max-w-[1400px] px-5 py-16 sm:px-8 lg:px-12">
+        <main id="main" className="mx-auto w-full max-w-[1600px] px-5 py-16 sm:px-8 lg:px-12">
           <p role="status" aria-live="polite" className="font-mono-data text-[12px] text-[var(--text-muted)]">
             Loading review...
           </p>
@@ -216,7 +216,7 @@ export default function ReviewWorkspacePage() {
   if (loadState === 'unavailable' || loadState === 'error') {
     return (
       <WorkspaceShell>
-        <main id="main" className="mx-auto w-full max-w-[1400px] px-5 py-16 sm:px-8 lg:px-12">
+        <main id="main" className="mx-auto w-full max-w-[1600px] px-5 py-16 sm:px-8 lg:px-12">
           <ReviewUnavailable message={loadError ?? undefined} />
         </main>
       </WorkspaceShell>
@@ -225,7 +225,7 @@ export default function ReviewWorkspacePage() {
 
   return (
     <WorkspaceShell reviewId={reviewId}>
-      <main id="main" className="mx-auto w-full max-w-[1400px] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+      <main id="main" className="mx-auto w-full max-w-[1600px] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">REVIEW WORKSPACE</p>

@@ -73,6 +73,20 @@ body {
     filter 800ms var(--ease) var(--reveal-delay, 0ms);
 }
 .reveal.is-visible { opacity: 1; transform: none; filter: none; }
+
+.preview-progress {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.preview-progress.is-running { animation: progress-fill var(--duration-scan) var(--ease) forwards; }
+@keyframes progress-fill { to { transform: scaleX(1); } }
+
+.state-fade { animation: state-fade var(--duration-base) var(--ease) both; }
+@keyframes state-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .scan-line { animation: scan var(--duration-scan) linear infinite; }
 @keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
 
@@ -95,4 +109,5 @@ body {
   .scan-line { display: none; }
   .provenance-canvas { animation: none; }
   .reveal { opacity: 1; transform: none; filter: none; }
+  .preview-progress { transform: scaleX(1); animation: none; }
 }

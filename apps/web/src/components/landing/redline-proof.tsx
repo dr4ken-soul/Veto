@@ -3,7 +3,7 @@ import { Chip, SectionHeading } from './primitives';
 export default function RedlineProof() {
   return (
     <section id="redline" aria-labelledby="redline-title" className="border-b border-[var(--border)] bg-[var(--bg)]">
-      <div className="mx-auto w-full max-w-[1200px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <div className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
         <SectionHeading
           id="redline-title"
           eyebrow="REDLINE AND EXPORT"
@@ -42,6 +42,22 @@ export default function RedlineProof() {
               Proposed from the analysis of the sample contract. Nothing is exported without your review.
             </p>
           </article>
+        </div>
+
+        <div className="card mt-6 p-6 sm:p-7">
+          <h3 className="font-display text-xl">Export reviewed redlines</h3>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+            {['Clause and source span', 'Rationale and confidence', 'Proposed redline'].map((item) => (
+              <li key={item} className="flex items-start gap-3 text-[13px] leading-6 text-[var(--text-muted)]">
+                <span aria-hidden="true" className="mt-1 font-mono-data text-[var(--success)]">✓</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <span className="btn-secondary">Copy summary</span>
+            <span className="btn-primary">Export markdown</span>
+          </div>
         </div>
 
         <p className="font-mono-data mt-8 text-xs leading-6 text-[var(--text-dim)]">

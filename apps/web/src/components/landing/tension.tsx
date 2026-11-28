@@ -22,7 +22,7 @@ export default function Tension() {
       aria-labelledby="tension-title"
       className="border-b border-[var(--border)] bg-[var(--bg)]"
     >
-      <div className="mx-auto w-full max-w-[1200px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <div className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
         <SectionHeading
           id="tension-title"
           eyebrow="THE COST OF MISSING A CLAUSE"
