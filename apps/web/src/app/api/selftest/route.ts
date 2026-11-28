@@ -1,0 +1,62 @@
+import { NextResponse } from 'next/server';
+import type { ClauseFinding } from '@veto/shared';
+import { analyseClause } from '@/lib/ai';
+import { isDatabaseConfigured, listSavedReviews } from '@/lib/db';
+import { findReferences } from '@/lib/references';
+import { sampleContract } from '@/lib/sample';
+
+export const runtime = 'nodejs';
+export const maxDuration = 60;
+
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 204 });
+}
+
+/**
+ * Production-only smoke check. Returns status booleans and counts, never keys,
+ * contract text or generated finding text.
+ */
+export async function GET() {
+  if (!process.env.VERCEL) {
+    return NextResponse.json({ error: 'Self test is only available on the deployed app.' }, { status: 404 });
+  }
+
+  const result: Record<string, unknown> = { status: 'ok' };
+
+  const document = sampleContract();
+  const clause = document.clauses.find((item) => item.text.length > 100);
+  if (!clause) {
+    return NextResponse.json({ error: 'Sample contract has no usable clause.' }, { status: 500 });
+  }
+
+  try {
+    const finding = await analyseClause({ document, clause }) as ClauseFinding;
+    result.ai = {
+      ok: true,
+      severity: finding.severity,
+      confidence: finding.confidence,
+      hasBothLenses: Boolean(finding.yourPosition && finding.counterpartyLens),
+      provenanceCount: finding.provenance.length,
+      grounded: !finding.insufficientEvidence,
+    };
+  } catch (error) {
+    result.ai = { ok: false, message: error instanceof Error ? error.message : 'Analysis failed.' };
+  }
+
+  try {
+    const references = await findReferences('commercial contract residual rights clause');
+    result.references = { ok: true, count: references.length };
+  } catch (error) {
+    result.references = { ok: false, message: error instanceof Error ? error.message : 'Reference lookup failed.' };
+  }
+
+  try {
+    if (!isDatabaseConfigured()) throw new Error('DATABASE_URL is not configured.');
+    const reviews = await listSavedReviews(1);
+    result.database = { ok: true, readable: Array.isArray(reviews), count: reviews.length };
+  } catch (error) {
+    result.database = { ok: false, message: error instanceof Error ? error.message : 'Database check failed.' };
+  }
+
+  return NextResponse.json(result);
+}
