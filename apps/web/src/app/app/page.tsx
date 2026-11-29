@@ -48,7 +48,7 @@ export default function DashboardPage() {
     const params = new URLSearchParams(window.location.search);
     const context = params.get('context');
     if (context) {
-      fetch(`/api/handoff?contextId=${encodeURIComponent(context)}`)
+      fetch(`/api/handoff?contextId=${encodeURIComponent(context)}`, { cache: 'no-store' })
         .then(async (response) => {
           if (!response.ok) throw new Error('handoff unavailable');
           return response.json();

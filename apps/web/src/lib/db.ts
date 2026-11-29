@@ -24,7 +24,7 @@ export function getSql() {
   }
   if (!client) {
     // Supabase transaction pooler needs prepare disabled and one connection per serverless invocation.
-    client = postgres(process.env.DATABASE_URL, { max: 1, prepare: false, ssl: 'require' });
+    client = postgres(process.env.DATABASE_URL, { max: 1, prepare: false, ssl: 'require', connect_timeout: 5 });
   }
   return client;
 }

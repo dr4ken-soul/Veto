@@ -44,7 +44,7 @@ export default function ExportPage() {
       return;
     }
     let cancelled = false;
-    fetch(`/api/review?id=${encodeURIComponent(reviewId)}`)
+    fetch(`/api/review?id=${encodeURIComponent(reviewId)}&_t=${Date.now()}`, { cache: 'no-store' })
       .then(async (response) => {
         const payload = await response.json().catch(() => ({}));
         if (cancelled) return;
