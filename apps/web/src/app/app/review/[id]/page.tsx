@@ -174,13 +174,9 @@ export default function ReviewWorkspacePage() {
   }, []);
 
   function handleSelectClause(clauseId: string) {
-    analysisSequence.current += 1;
     setSelectedClauseId(clauseId);
-    void runAnalysis(clauseId);
-    setMode('idle');
-    setError(null);
-    setNotice('');
     setHighlight(null);
+    void runAnalysis(clauseId);
   }
 
   function handleHighlightSpan(index: number) {

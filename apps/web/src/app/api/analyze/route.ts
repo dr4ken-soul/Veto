@@ -5,11 +5,12 @@ import { sampleContract } from '@/lib/sample';
 import { getDocument, getSession, putDocument, updateSession } from '@/lib/store';
 
 export const runtime = 'nodejs';
+export const preferredRegion = 'iad1';
 
 export async function OPTIONS() {
   return new NextResponse(null, { status: 204 });
 }
-export const maxDuration = 60;
+export const maxDuration = 30;
 
 export async function POST(request: Request) {
   try {

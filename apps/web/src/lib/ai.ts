@@ -55,7 +55,7 @@ export async function analyseClause(input: AnalyzeInput): Promise<ClauseFinding>
   if (!model) throw new Error('Set AI_MODEL for the configured AI_BASE_URL before running a stress test.');
   const clauseText = input.redactText ? redact(input.clause.text) : input.clause.text;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 60000);
+  const timer = setTimeout(() => controller.abort(), 20000);
   try {
     const response = await fetch(`${base}/chat/completions`, {
       method: 'POST',

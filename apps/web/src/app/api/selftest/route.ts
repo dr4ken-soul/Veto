@@ -43,8 +43,27 @@ export async function GET() {
     result.ai = { ok: false, message: error instanceof Error ? error.message : 'Analysis failed.' };
   }
 
+  const base = process.env.NEXT_PUBLIC_APP_URL || 'https://veto-tan.vercel.app';
   try {
-    const base = process.env.NEXT_PUBLIC_APP_URL || 'https://veto-tan.vercel.app';
+    const target = document.clauses.find((item) => item.text.length > 100);
+    if (!target) throw new Error('No usable clause in sample.');
+    const response = await fetch(`${base}/api/analyze`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reviewId: 'sample-nda', clauseId: target.id, redactText: false }),
+    });
+    const payload = await response.json().catch(() => ({}));
+    result.analyzeRoute = {
+      ok: response.ok && Boolean(payload?.finding),
+      status: response.status,
+      grounded: payload?.finding ? !payload.finding.insufficientEvidence : false,
+      message: response.ok ? undefined : payload?.error,
+    };
+  } catch (error) {
+    result.analyzeRoute = { ok: false, message: error instanceof Error ? error.message : 'Route failed.' };
+  }
+
+  try {
     const createdResponse = await fetch(`${base}/api/review`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
