@@ -44,6 +44,20 @@ export async function GET() {
   }
 
   try {
+    const base = process.env.NEXT_PUBLIC_APP_URL || 'https://veto-tan.vercel.app';
+    const createdResponse = await fetch(`${base}/api/review`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sample: true }),
+    });
+    const created = await createdResponse.json().catch(() => ({}));
+    const readResponse = await fetch(`${base}/api/review?id=${encodeURIComponent(created?.document?.id ?? '')}`);
+    result.session = { ok: createdResponse.ok && readResponse.ok, postStatus: createdResponse.status, getStatus: readResponse.status };
+  } catch (error) {
+    result.session = { ok: false, message: error instanceof Error ? error.message : 'Session round trip failed.' };
+  }
+
+  try {
     const references = await findReferences('commercial contract residual rights clause');
     result.references = { ok: true, count: references.length };
   } catch (error) {
