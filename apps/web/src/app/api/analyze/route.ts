@@ -54,7 +54,8 @@ export async function POST(request: Request) {
     );
     await safePersist(() => putDocument({ ...document, clauses }));
     const current = (await getSession(reviewId).catch(() => undefined)) ?? session;
-    const findings = [...current.findings.filter((f) => f.clauseId !== clauseId), finding];
+    const existingFindings = Array.isArray(current.findings) ? current.findings : [];
+    const findings = [...existingFindings.filter((f) => f.clauseId !== clauseId), finding];
     let next = current;
     try {
       next = (await updateSession(reviewId, { status: 'complete', findings, selectedClauseId: clauseId })) ?? current;
