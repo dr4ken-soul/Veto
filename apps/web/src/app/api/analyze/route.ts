@@ -10,7 +10,7 @@ export const preferredRegion = 'iad1';
 export async function OPTIONS() {
   return new NextResponse(null, { status: 204 });
 }
-export const maxDuration = 30;
+export const maxDuration = 25;
 
 export async function POST(request: Request) {
   try {
