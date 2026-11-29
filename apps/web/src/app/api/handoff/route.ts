@@ -30,9 +30,9 @@ export async function POST(request: Request) {
       isSample: false,
       storageMode: 'ephemeral' as const,
     };
-    putDocument(document);
-    createSession(document);
-    updateSession(id, { status: 'complete', findings: body.findings as ClauseFinding[] });
+    await putDocument(document);
+    await createSession(document);
+    await updateSession(id, { status: 'complete', findings: body.findings as ClauseFinding[] });
     return NextResponse.json({ id, findings: body.findings.length });
   } catch {
     return NextResponse.json({ error: 'Handoff could not be created.' }, { status: 400 });
@@ -41,8 +41,8 @@ export async function POST(request: Request) {
 
 export async function GET(request: Request) {
   const id = safeId(new URL(request.url).searchParams.get('contextId'));
-  const session = id ? getSession(id) : undefined;
-  const document = id ? getDocument(id) : undefined;
+  const session = id ? await getSession(id) : undefined;
+  const document = id ? await getDocument(id) : undefined;
   if (!session || !document) {
     return NextResponse.json({ error: 'Handoff unavailable. Run a scan in the extension again.' }, { status: 404 });
   }

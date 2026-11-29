@@ -23,8 +23,8 @@ export async function POST(request: Request) {
       }
       doc = parseContract(text.slice(0, 500000), String(body.name ?? 'Uploaded contract'), body.type ?? 'txt');
     }
-    putDocument(doc);
-    const session = createSession(doc);
+    await putDocument(doc);
+    const session = await createSession(doc);
     return NextResponse.json({ document: doc, session });
   } catch {
     return NextResponse.json({ error: 'Could not read that contract. Paste the text instead and try again.' }, { status: 400 });
@@ -33,8 +33,8 @@ export async function POST(request: Request) {
 
 export async function GET(request: Request) {
   const id = new URL(request.url).searchParams.get('id') ?? '';
-  const session = getSession(id);
-  const document = getDocument(id);
+  const session = await getSession(id);
+  const document = await getDocument(id);
   if (!session || !document) {
     return NextResponse.json({ error: 'Review unavailable. Load a sample contract or upload a contract to start again.' }, { status: 404 });
   }
@@ -44,6 +44,6 @@ export async function GET(request: Request) {
 export async function DELETE(request: Request) {
   const id = new URL(request.url).searchParams.get('id') ?? '';
   if (!id) return NextResponse.json({ error: 'No review id supplied.' }, { status: 400 });
-  clearSession(id);
+  await clearSession(id);
   return NextResponse.json({ cleared: true });
 }

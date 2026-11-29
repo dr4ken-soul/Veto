@@ -10,11 +10,15 @@ export type SavedReview = {
 
 let client: ReturnType<typeof postgres> | undefined;
 
+export function getSqlOrNull() {
+  return process.env.DATABASE_URL ? getSql() : null;
+}
+
 export function isDatabaseConfigured(): boolean {
   return Boolean(process.env.DATABASE_URL);
 }
 
-function getClient() {
+export function getSql() {
   if (!process.env.DATABASE_URL) {
     throw new Error('DATABASE_URL is not set. Add your Supabase transaction pooler connection string to enable saving.');
   }
@@ -26,7 +30,7 @@ function getClient() {
 }
 
 export async function ensureSchema(): Promise<void> {
-  const sql = getClient();
+  const sql = getSql();
   await sql`
     CREATE TABLE IF NOT EXISTS veto_reviews (
       id TEXT PRIMARY KEY,
@@ -44,7 +48,7 @@ export async function saveReview(input: {
   payload: Record<string, unknown>;
   summary: string;
 }): Promise<string> {
-  const sql = getClient();
+  const sql = getSql();
   await ensureSchema();
   const id = `save-${Date.now().toString(36)}`;
   await sql`
@@ -55,7 +59,7 @@ export async function saveReview(input: {
 }
 
 export async function listSavedReviews(limit = 20): Promise<{ id: string; documentName: string; createdAt: string }[]> {
-  const sql = getClient();
+  const sql = getSql();
   await ensureSchema();
   const rows = await sql`
     SELECT id, document_name, created_at FROM veto_reviews ORDER BY created_at DESC LIMIT ${limit}

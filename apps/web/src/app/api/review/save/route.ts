@@ -27,8 +27,8 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const reviewId = String(body.reviewId ?? '');
-    const document = getDocument(reviewId);
-    const session = getSession(reviewId);
+    const document = await getDocument(reviewId);
+    const session = await getSession(reviewId);
     if (!document || !session) {
       return NextResponse.json({ error: 'Review unavailable. Start a new review before saving.' }, { status: 404 });
     }

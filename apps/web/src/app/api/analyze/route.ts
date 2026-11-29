@@ -15,8 +15,8 @@ export async function POST(request: Request) {
     const body = await request.json();
     const reviewId = String(body.reviewId ?? '');
     const clauseId = String(body.clauseId ?? '');
-    const document = getDocument(reviewId);
-    const session = getSession(reviewId);
+    const document = await getDocument(reviewId);
+    const session = await getSession(reviewId);
     if (!document || !session) {
       return NextResponse.json({ error: 'Review unavailable. Start a new review and try again.' }, { status: 404 });
     }
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Select a clause from the document and try again.' }, { status: 400 });
     }
     const redactText = Boolean(body.redactText);
-    updateSession(reviewId, { status: 'analyzing', selectedClauseId: clauseId });
+    await updateSession(reviewId, { status: 'analyzing', selectedClauseId: clauseId });
     const references = await findReferences(redactText ? redact(clause.text) : clause.text);
     const finding = await analyseClause({ document, clause, redactText, references });
     const severityRank = { low: 1, medium: 2, high: 3, critical: 4 } as const;
@@ -34,10 +34,10 @@ export async function POST(request: Request) {
         ? { ...item, riskLevel: finding.severity }
         : item,
     );
-    putDocument({ ...document, clauses });
-    const current = getSession(reviewId)!;
+    await putDocument({ ...document, clauses });
+    const current = (await getSession(reviewId))!;
     const findings = [...current.findings.filter((f) => f.clauseId !== clauseId), finding];
-    const next = updateSession(reviewId, { status: 'complete', findings, selectedClauseId: clauseId });
+    const next = await updateSession(reviewId, { status: 'complete', findings, selectedClauseId: clauseId });
     return NextResponse.json({ finding, session: next });
   } catch (error) {
     if (error instanceof AiNotConfiguredError) {
