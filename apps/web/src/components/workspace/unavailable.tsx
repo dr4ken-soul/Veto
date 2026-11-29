@@ -22,7 +22,12 @@ export default function ReviewUnavailable({ message }: ReviewUnavailableProps) {
       setError(result.error ?? 'The sample contract could not be loaded. Try uploading a contract instead.');
       return;
     }
-    router.push(`/app/review/${encodeURIComponent(result.id)}`);
+    const url = `/app/review/${encodeURIComponent(result.id)}`;
+    if (url === window.location.pathname) {
+      window.location.assign(url);
+      return;
+    }
+    router.push(url);
   }
 
   return (
