@@ -11,7 +11,7 @@ export default function FinalCta() {
             Review the clause before it becomes your problem.
           </h2>
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <a href="/app?demo=sample" className="btn-primary px-8 py-4 text-base">
+            <a href="/app" className="btn-primary px-8 py-4 text-base">
               Start a review
             </a>
             <p className="font-mono-data text-xs leading-6 text-[var(--text-dim)]">

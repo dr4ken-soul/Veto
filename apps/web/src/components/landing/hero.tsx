@@ -20,7 +20,7 @@ export default function Hero() {
               Veto challenges contract language from two lenses, surfaces grounded risk with provenance, and drafts redlines you can review before export.
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <a href="/app?demo=sample" className="btn-primary">
+              <a href="/app" className="btn-primary">
                 Start a review
               </a>
               <a href="#mechanism" className="btn-secondary">

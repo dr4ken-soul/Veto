@@ -104,7 +104,7 @@ export default function SiteNav() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <a href="/app?demo=sample" className="btn-primary h-11 px-5 text-sm">
+          <a href="/app" className="btn-primary h-11 px-5 text-sm">
             Start a review
           </a>
           <button
@@ -143,7 +143,7 @@ export default function SiteNav() {
             </li>
           ))}
         </ul>
-        <a href="/app?demo=sample" className="btn-primary mt-5 w-full" onClick={() => setOpen(false)}>
+        <a href="/app" className="btn-primary mt-5 w-full" onClick={() => setOpen(false)}>
           Start a review
         </a>
       </div>
