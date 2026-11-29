@@ -4,23 +4,9 @@ import { getSqlOrNull } from './db';
 // Local fallback for development without DATABASE_URL.
 const localDocuments = new Map<string, ContractDocument>();
 const localSessions = new Map<string, ReviewSession>();
-let schemaReady = false;
-
+// Tables are created once by the Supabase SQL migration. Avoid DDL on every request.
 async function ensureSchema(): Promise<ReturnType<typeof getSqlOrNull> | null> {
-  const sql = getSqlOrNull();
-  if (!sql) return null;
-  if (!schemaReady) {
-    await sql`
-      CREATE TABLE IF NOT EXISTS veto_sessions (
-        id TEXT PRIMARY KEY,
-        document JSONB NOT NULL,
-        session JSONB,
-        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-      )
-    `;
-    schemaReady = true;
-  }
-  return sql;
+  return getSqlOrNull();
 }
 
 export async function putDocument(doc: ContractDocument): Promise<ContractDocument> {

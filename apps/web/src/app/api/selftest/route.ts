@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { ClauseFinding } from '@veto/shared';
 import { analyseClause } from '@/lib/ai';
-import { isDatabaseConfigured, listSavedReviews } from '@/lib/db';
+import { deleteSavedReview, isDatabaseConfigured, listSavedReviews, saveReview } from '@/lib/db';
 import { findReferences } from '@/lib/references';
 import { sampleContract } from '@/lib/sample';
 
@@ -86,7 +86,9 @@ export async function GET() {
   try {
     if (!isDatabaseConfigured()) throw new Error('DATABASE_URL is not configured.');
     const reviews = await listSavedReviews(1);
-    result.database = { ok: true, readable: Array.isArray(reviews), count: reviews.length };
+    const id = await saveReview({ reviewId: 'selftest', documentName: 'Self test', payload: { findings: [] }, summary: 'test' });
+    await deleteSavedReview(id);
+    result.database = { ok: true, readable: Array.isArray(reviews), saveRoundTrip: true, count: reviews.length };
   } catch (error) {
     result.database = { ok: false, message: error instanceof Error ? error.message : 'Database check failed.' };
   }

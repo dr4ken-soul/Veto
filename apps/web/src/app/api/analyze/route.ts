@@ -58,7 +58,13 @@ export async function POST(request: Request) {
       findings: [...(Array.isArray(session.findings) ? session.findings : []).filter((f) => f.clauseId !== clauseId), finding],
       updatedAt: new Date().toISOString(),
     };
-    if (!isSample) {
+    if (isSample) {
+      try {
+        await updateSession(reviewId, { status: 'complete', findings: next.findings, selectedClauseId: clauseId });
+      } catch {
+        // Findings still return in the response; persistence is best-effort.
+      }
+    } else {
       const severityRank = { low: 1, medium: 2, high: 3, critical: 4 } as const;
       const clauses = document.clauses.map((item) =>
         item.id === clauseId && (!item.riskLevel || severityRank[finding.severity] > severityRank[item.riskLevel])

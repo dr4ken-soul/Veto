@@ -53,7 +53,14 @@ export async function GET(request: Request) {
   const id = new URL(request.url).searchParams.get('id') ?? '';
   if (id === 'sample-nda') {
     const doc = sampleContract();
-    return NextResponse.json({ document: doc, session: fallbackSession(doc) }, { headers: NO_STORE });
+    const session = fallbackSession(doc);
+    try {
+      const stored = await getSession(id);
+      if (stored && Array.isArray(stored.findings)) session.findings = stored.findings;
+    } catch {
+      // Persistence is optional; the deterministic document still works.
+    }
+    return NextResponse.json({ document: doc, session }, { headers: NO_STORE });
   }
   let session: ReviewSession | undefined;
   let document: ContractDocument | undefined;

@@ -160,6 +160,46 @@ export default function ExportPage() {
     }
   }
 
+  async function exportPdf() {
+    const { jsPDF } = await import('jspdf');
+    const pdf = new jsPDF({ unit: 'pt', format: 'a4' });
+    let y = 48;
+    const line = (text: string, size = 11, bold = false) => {
+      pdf.setFontSize(size);
+      pdf.setFont('helvetica', bold ? 'bold' : 'normal');
+      const parts = pdf.splitTextToSize(text, 500);
+      for (const part of parts) {
+        if (y > 770) { pdf.addPage(); y = 48; }
+        pdf.text(part, 48, y);
+        y += size + 5;
+      }
+      y += 4;
+    };
+    line('Veto redline export', 18, true);
+    line(`Document: ${documentData?.name ?? 'Untitled contract'}`);
+    line(`Review: ${reviewId}`);
+    line(`Generated: ${new Date().toISOString()}`);
+    line(DISCLAIMER, 11, true);
+    line('Accepted redlines', 13, true);
+    const accepted = findings.filter((finding) => getDecision(reviewId, finding.id) === 'accepted');
+    if (!accepted.length) line('No redlines were accepted.');
+    for (const finding of accepted) {
+      line(`${finding.title} · ${clauseLabel(finding)}`, 12, true);
+      line(`Severity ${severityLabel(finding.severity)} · Confidence ${finding.confidence.toFixed(2)}`);
+      line(`Provenance: ${finding.provenance.map((span) => `${span.label} (${span.sourceType})${span.url ? ` ${span.url}` : ''}`).join('; ') || 'None supplied.'}`);
+      line(`Original: ${finding.recommendedRedline.original || 'Not supplied.'}`);
+      line(`Proposed: ${proposedFor(finding) || 'No draft supplied.'}`);
+      line(`Rationale: ${finding.recommendedRedline.rationale || 'Not supplied.'}`);
+    }
+    const rejected = findings.filter((finding) => getDecision(reviewId, finding.id) === 'rejected');
+    if (rejected.length) {
+      line('Rejected redlines', 13, true);
+      for (const finding of rejected) line(`${finding.title} (${clauseLabel(finding)}). Rejected by reviewer.`);
+    }
+    pdf.save(`veto-redlines-${reviewId}.pdf`);
+    setNotice('PDF exported.');
+  }
+
   function exportMarkdown() {
     const accepted = findings.filter((finding) => getDecision(reviewId, finding.id) === 'accepted');
     const rejected = findings.filter((finding) => getDecision(reviewId, finding.id) === 'rejected');
@@ -260,6 +300,9 @@ export default function ExportPage() {
           </button>
           <button type="button" className="btn-secondary" onClick={exportMarkdown} disabled={!canExport}>
             Export markdown
+          </button>
+          <button type="button" className="btn-secondary" onClick={() => void exportPdf()} disabled={!canExport}>
+            Export PDF
           </button>
           <button type="button" className="btn-secondary" onClick={() => void saveReview()} disabled={saving || !canExport}>
             {saving ? 'Saving...' : 'Save review (opt-in)'}
