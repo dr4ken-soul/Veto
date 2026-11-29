@@ -19,12 +19,17 @@ export async function POST(request: Request) {
     const clauseId = String(body.clauseId ?? '');
     let document = await getDocument(reviewId);
     let session = await getSession(reviewId);
-    if ((!document || !session) && reviewId === 'sample-nda') {
+    if (reviewId === 'sample-nda') {
+      // The sample is deterministic. Never reuse a stale stored copy.
       const sample = sampleContract();
       document = sample;
       session = {
-        id: sample.id, documentId: sample.id, status: 'ready', findings: [],
-        createdAt: sample.createdAt, updatedAt: sample.createdAt,
+        id: sample.id,
+        documentId: sample.id,
+        status: 'ready',
+        findings: session?.findings ?? [],
+        createdAt: sample.createdAt,
+        updatedAt: sample.createdAt,
       };
     }
     if (!document || !session) {
