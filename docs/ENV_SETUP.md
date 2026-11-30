@@ -44,3 +44,13 @@ Only one variable is needed: `DATABASE_URL`.
 5. Run `supabase/schema.sql` in the Supabase SQL editor to create the private `veto_reviews` table.
 
 Without `DATABASE_URL`, Veto stays ephemeral and the explicit Save button reports that saving is disabled. No contract is stored by default.
+
+
+## Optional export storage
+
+`STORAGE_BUCKET=veto-exports` is set by the project. To enable uploads, add two more Production variables in Vercel:
+
+- `SUPABASE_URL`: already set to your Supabase project URL.
+- `SUPABASE_SERVICE_ROLE_KEY`: Supabase dashboard → Project Settings → API → `service_role` secret. Treat it as a secret and never paste it in chat.
+
+Run the updated `supabase/schema.sql` in the Supabase SQL editor so the private `veto-exports` bucket exists. Supabase Free includes 1 GB storage and 5 GB egress at no charge; stay within those quotas.

@@ -45,10 +45,22 @@ function normaliseBaseUrl(value: string | undefined): string {
   }
 }
 
+/** Origins the extension is allowed to hand off to. */
+export function allowedWebOrigins(): string[] {
+  const env = import.meta.env as unknown as Record<string, string | undefined>;
+  const raw = env.EXTENSION_ALLOWED_ORIGINS ?? '';
+  return raw.split(',').map((item) => item.trim()).filter(Boolean);
+}
+
 /** Web app origin, from VITE_VETO_WEB_URL with a localhost:3000 default. */
 export function getWebBaseUrl(): string {
   const env = import.meta.env as unknown as Record<string, string | undefined>;
-  return normaliseBaseUrl(env.VITE_VETO_WEB_URL);
+  const base = normaliseBaseUrl(env.VITE_VETO_WEB_URL);
+  const allowed = allowedWebOrigins();
+  if (allowed.length && !allowed.includes(new URL(base).origin)) {
+    return allowed[0];
+  }
+  return base;
 }
 
 /**

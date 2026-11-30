@@ -37,6 +37,7 @@ export default function ExportPage() {
   const [notice, setNotice] = useState('');
   const [summaryText, setSummaryText] = useState('');
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     if (!reviewId) {
@@ -200,6 +201,31 @@ export default function ExportPage() {
     setNotice('PDF exported.');
   }
 
+  async function uploadToStorage() {
+    setUploading(true);
+    try {
+      const response = await fetch('/api/export/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fileName: `veto-redlines-${reviewId}-${Date.now()}.md`,
+          content: previewSummary,
+          mime: 'text/markdown',
+        }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setNotice(payload?.error ?? 'Storage upload failed. Check the connection and try again.');
+        return;
+      }
+      setNotice(`Uploaded ${payload.object} to storage.`);
+    } catch {
+      setNotice('Storage upload failed. Check the connection and try again.');
+    } finally {
+      setUploading(false);
+    }
+  }
+
   function exportMarkdown() {
     const accepted = findings.filter((finding) => getDecision(reviewId, finding.id) === 'accepted');
     const rejected = findings.filter((finding) => getDecision(reviewId, finding.id) === 'rejected');
@@ -306,6 +332,9 @@ export default function ExportPage() {
           </button>
           <button type="button" className="btn-secondary" onClick={() => void saveReview()} disabled={saving || !canExport}>
             {saving ? 'Saving...' : 'Save review (opt-in)'}
+          </button>
+          <button type="button" className="btn-secondary" onClick={() => void uploadToStorage()} disabled={uploading || !canExport}>
+            {uploading ? 'Uploading...' : 'Upload to storage'}
           </button>
           <a href={`/app/review/${encodeURIComponent(reviewId)}`} className="rounded-md px-2 py-2 text-sm text-[var(--text-muted)] hover:text-[var(--text)]">
             Back to workspace
