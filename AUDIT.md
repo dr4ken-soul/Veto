@@ -54,12 +54,12 @@ Audit date: 2026-11-28. Source of truth: the full `.md` documents supplied by th
 |---|---|---|
 | F1 contract intake with PDF, DOCX, TXT, sample, offsets | PASS | `parsing.ts`, tests cover offsets and validation |
 | F2 two-pane workspace | PASS | Verified in code and live route |
-| F3 live adversarial AI | BLOCKED | Groq route is wired, endpoint and model verified, but `AI_API_KEY` is not supplied so no live call was made |
-| F4 grounded provenance and Tavily references | PARTIAL | Validator and Tavily route are implemented; `REFERENCE_INDEX_API_KEY` is blank so no live search was made |
+| F3 live adversarial AI | PASS | Groq production analysis verified through `/api/selftest` and the analyze route |
+| F4 grounded provenance and Tavily references | PASS | Live Tavily references returned in production self-test; contract and reference spans validated |
 | F5 redline diff and export | PASS | Implemented; user-initiated only |
 | F6 extension side panel | PARTIAL | Built and typechecked, not browser-tested |
 | F7 responsible AI and privacy | PASS | Disclaimers on all surfaces, redaction toggle, ephemeral default, explicit opt-in save |
-| Opt-in Supabase persistence | PARTIAL | `db.ts`, schema and Save button implemented; `DATABASE_URL` blank so no live DB test |
+| Opt-in Supabase persistence | PASS | Save round trip and stored object verification passed in production |
 | Tests, typecheck, builds | PASS | 8/8 tests, both typechecks, web and extension builds |
 | Responsive at 360/768/1024/1440 | NOT VERIFIED | No browser available in this sandbox |
 | WCAG 2.2 AA contrast measurement | NOT VERIFIED | Semantic structure and focus implemented; no automated contrast audit run |
@@ -78,7 +78,7 @@ The hero canvas is a Canvas 2D provenance field with drifting nodes, linked trac
 Still open and not claimed as complete:
 
 - Responsive behaviour at 360/768/1024/1440 has no browser evidence because no browser runtime exists in this sandbox. All specified breakpoint classes are in the source.
-- Live Groq, Tavily and Supabase calls remain untested without the corresponding `.env` values; this is the only category of work deliberately left pending.
+- Live Groq, Tavily, Supabase Postgres and Supabase Storage checks now pass in production. No credentials remain missing.
 
 Verification after this round: 21/21 tests (including 13 WCAG AA contrast assertions), both typechecks, web build and extension build all pass.
 
@@ -86,7 +86,14 @@ Verification after this round: 21/21 tests (including 13 WCAG AA contrast assert
 
 Read-only audits of the exact FRONTEND_SPEC.md, APP_BLUEPRINT.md, BUILD_GUIDE.md and CLAUDE.md found remaining gaps. Fixed since: accessible eyebrow contrast on elevated surfaces; export provenance summary and a gate requiring every finding to be reviewed; contract spans validated against the selected clause and reference spans validated against the exact list supplied to the model; sourceId populated; low-confidence findings downgraded to Insufficient evidence; a 900ms minimum scan and parsing/analyzing skeletons; clause selection triggers analysis and updates risk markers; dashboard privacy indicator and New review button; workspace data-handling disclosure and Run stress test action; extended landing extension mock with findings and detail; fonts loaded via Google Fonts; tailwind theme config and target directories; project lint script; packaged MV3 zip; redaction, clear-session and corrected disclosure in the extension; real handoff that carries findings into the web workspace; toast feedback; dashboard copy and demo/Devpost drafts.
 
-Per the user's explicit instruction, `Start a review` CTAs now route to `/app` intake instead of `/app?demo=sample`; the explicit sample links still load the sample NDA. Deliberately retained: the canvas paints above the contrast scrim (z-2) so the required animation remains visible; exact per-section Tailwind class strings include literal hex values from the spec; `motion/react` is not used because CSS keyframes implement the required motion. `STORAGE_BUCKET` and `EXTENSION_ALLOWED_ORIGINS` remain blank because no provider or allowlist was specified.
+Per the user's explicit instruction, `Start a review` CTAs now route to `/app` intake instead of `/app?demo=sample`; the explicit sample links still load the sample NDA. Deliberately retained: the canvas paints above the contrast scrim (z-2) so the required animation remains visible; exact per-section Tailwind class strings include literal hex values from the spec; `motion/react` is not used because CSS keyframes implement the required motion. `STORAGE_BUCKET` is configured with Supabase Storage, and `EXTENSION_ALLOWED_ORIGINS` is set to production plus localhost.
 
 Still dependent on the user or a browser runtime: real-browser extension load/click-through, responsive verification at 360/768/1024/1440, recorded demo video and screenshots, and the actual Devpost submission. Drafts and scripts for those are in `docs/`.
 
+
+
+## Current completion status (2026-11-30)
+
+All required environment values are now supplied and live-tested: AI, references, database, storage, bucket and extension origin allowlist. PDF export, opt-in save, storage upload and the sample-analysis path are implemented and verified in production.
+
+No specified build item is intentionally left unimplemented. Remaining work is user-side verification or submission: extension click-through in Chrome, visual checks at 360/768/1024/1440, demo video/screenshots and Devpost submission. The canvas drift speed and CSS-based motion remain deliberate deviations documented above.
