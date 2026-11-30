@@ -15,6 +15,7 @@ export async function uploadExport(fileName: string, content: string, mime: stri
     method: 'POST',
     headers: {
       Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
+      apikey: process.env.SUPABASE_SERVICE_ROLE_KEY as string,
       'Content-Type': mime,
       'x-upsert': 'true',
     },
