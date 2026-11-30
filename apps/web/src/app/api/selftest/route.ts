@@ -4,7 +4,7 @@ import { analyseClause } from '@/lib/ai';
 import { deleteSavedReview, isDatabaseConfigured, listSavedReviews, saveReview } from '@/lib/db';
 import { findReferences } from '@/lib/references';
 import { sampleContract } from '@/lib/sample';
-import { deleteExport, storageConfigured, uploadExport } from '@/lib/storage';
+import { deleteExport, listStorageObjects, storageConfigured, uploadExport } from '@/lib/storage';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -98,7 +98,8 @@ export async function GET() {
     if (storageConfigured()) {
       const object = await uploadExport(`selftest-${Date.now()}.txt`, 'self test', 'text/plain');
       await deleteExport(object);
-      result.storage = { ok: true, roundTrip: true };
+      const objects = await listStorageObjects(5);
+      result.storage = { ok: true, roundTrip: true, recentObjects: objects };
     } else {
       result.storage = { ok: false, configured: false };
     }
