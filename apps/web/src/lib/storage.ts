@@ -45,8 +45,9 @@ export async function deleteExport(object: string): Promise<void> {
 
 export async function listStorageObjects(limit = 5): Promise<string[]> {
   const sql = (await import('./db')).getSql();
+  const bucket = process.env.STORAGE_BUCKET ?? '';
   const rows = await sql`
-    SELECT name FROM storage.objects WHERE bucket_id = ${process.env.STORAGE_BUCKET}
+    SELECT name FROM storage.objects WHERE bucket_id = ${bucket}
     ORDER BY created_at DESC LIMIT ${limit}
   `;
   return rows.map((row) => String(row.name));
