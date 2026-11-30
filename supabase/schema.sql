@@ -12,6 +12,16 @@ CREATE TABLE IF NOT EXISTS public.veto_reviews (
 
 ALTER TABLE public.veto_reviews ENABLE ROW LEVEL SECURITY;
 
+
+CREATE TABLE IF NOT EXISTS public.veto_sessions (
+  id TEXT PRIMARY KEY,
+  document JSONB NOT NULL,
+  session JSONB,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.veto_sessions ENABLE ROW LEVEL SECURITY;
+
 -- Private bucket for exported redlines.
 INSERT INTO storage.buckets (id, name, public)
 VALUES ('veto-exports', 'veto-exports', false)

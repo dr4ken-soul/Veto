@@ -27,3 +27,17 @@ export async function uploadExport(fileName: string, content: string, mime: stri
   }
   return object;
 }
+
+
+export async function deleteExport(object: string): Promise<void> {
+  if (!storageConfigured()) return;
+  const base = (process.env.SUPABASE_URL as string).replace(/\/$/, '');
+  const bucket = process.env.STORAGE_BUCKET as string;
+  await fetch(`${base}/storage/v1/object/${bucket}/${object}`, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
+      apikey: process.env.SUPABASE_SERVICE_ROLE_KEY as string,
+    },
+  });
+}

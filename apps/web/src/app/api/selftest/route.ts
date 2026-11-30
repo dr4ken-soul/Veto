@@ -4,6 +4,7 @@ import { analyseClause } from '@/lib/ai';
 import { deleteSavedReview, isDatabaseConfigured, listSavedReviews, saveReview } from '@/lib/db';
 import { findReferences } from '@/lib/references';
 import { sampleContract } from '@/lib/sample';
+import { deleteExport, storageConfigured, uploadExport } from '@/lib/storage';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -91,6 +92,18 @@ export async function GET() {
     result.database = { ok: true, readable: Array.isArray(reviews), saveRoundTrip: true, count: reviews.length };
   } catch (error) {
     result.database = { ok: false, message: error instanceof Error ? error.message : 'Database check failed.' };
+  }
+
+  try {
+    if (storageConfigured()) {
+      const object = await uploadExport(`selftest-${Date.now()}.txt`, 'self test', 'text/plain');
+      await deleteExport(object);
+      result.storage = { ok: true, roundTrip: true };
+    } else {
+      result.storage = { ok: false, configured: false };
+    }
+  } catch (error) {
+    result.storage = { ok: false, message: error instanceof Error ? error.message : 'Storage check failed.' };
   }
 
   return NextResponse.json(result);
