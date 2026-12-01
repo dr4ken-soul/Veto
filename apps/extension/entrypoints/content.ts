@@ -19,7 +19,7 @@ function hasScanText(): boolean {
 }
 
 export default defineContentScript({
-  matches: ['https://*/*', 'http://*/*'],
+  matches: ['https://docs.google.com/document/*'],
   runAt: 'document_idle',
   main() {
     if (document.getElementById(ENTRY_ID) || !document.body) return;
@@ -118,7 +118,22 @@ export default defineContentScript({
         });
     });
 
-    host.append(badge, button, note);
+    const dismiss = document.createElement('button');
+    dismiss.type = 'button';
+    dismiss.textContent = 'Dismiss Veto demo entry';
+    dismiss.style.cssText = [
+      `font-family:${SANS}`,
+      'font-size:11px',
+      `color:${designTokens.textMuted}`,
+      `background:${designTokens.bg}`,
+      `border:1px solid ${designTokens.border}`,
+      'border-radius:6px',
+      'padding:4px 8px',
+      'cursor:pointer',
+    ].join(';');
+    dismiss.addEventListener('click', () => host.remove());
+
+    host.append(badge, button, note, dismiss);
     document.body.appendChild(host);
   },
 });
