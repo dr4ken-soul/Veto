@@ -78,6 +78,32 @@ export async function GET() {
   }
 
   try {
+    const createdResponse = await fetch(`${base}/api/review`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: document.text, name: 'Extension self test', type: 'txt' }),
+    });
+    const created = await createdResponse.json().catch(() => ({}));
+    const customId = String(created?.document?.id ?? '');
+    const customClause = String(created?.document?.clauses?.[0]?.id ?? '');
+    const analyzed = await fetch(`${base}/api/analyze`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reviewId: customId, clauseId: customClause, redactText: false }),
+    });
+    const payload = await analyzed.json().catch(() => ({}));
+    result.customReview = {
+      ok: createdResponse.ok && analyzed.ok && Boolean(payload?.finding),
+      postStatus: createdResponse.status,
+      analyzeStatus: analyzed.status,
+      message: analyzed.ok ? undefined : payload?.error,
+    };
+    await fetch(`${base}/api/review?id=${encodeURIComponent(customId)}`, { method: 'DELETE' }).catch(() => undefined);
+  } catch (error) {
+    result.customReview = { ok: false, message: error instanceof Error ? error.message : 'Custom review failed.' };
+  }
+
+  try {
     const references = await findReferences('commercial contract residual rights clause');
     result.references = { ok: true, count: references.length };
   } catch (error) {

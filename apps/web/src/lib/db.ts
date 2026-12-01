@@ -60,7 +60,7 @@ export async function saveReview(input: {
   });
   await sql`
     INSERT INTO veto_reviews (id, review_id, document_name, payload)
-    VALUES (${id}, ${reviewId}, ${documentName}, ${payload})
+    VALUES (${id}, ${reviewId}, ${documentName}, ${sql.json(JSON.parse(payload))})
   `;
   return id;
 }

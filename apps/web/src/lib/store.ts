@@ -15,7 +15,7 @@ export async function putDocument(doc: ContractDocument): Promise<ContractDocume
   if (sql) {
     await sql`
       INSERT INTO veto_sessions (id, document, updated_at)
-      VALUES (${doc.id}, ${JSON.stringify(doc)}, NOW())
+      VALUES (${doc.id}, ${sql.json(doc)}, NOW())
       ON CONFLICT (id) DO UPDATE SET document = EXCLUDED.document, updated_at = NOW()
     `;
   }
@@ -27,7 +27,8 @@ export async function getDocument(id: string): Promise<ContractDocument | undefi
   if (!sql) return localDocuments.get(id);
   const rows = await sql`SELECT document FROM veto_sessions WHERE id = ${id}`;
   if (!rows.length) return undefined;
-  const document = rows[0].document as ContractDocument;
+  const raw = rows[0].document;
+  const document = (typeof raw === 'string' ? JSON.parse(raw) : raw) as ContractDocument;
   localDocuments.set(id, document);
   return document;
 }
@@ -46,7 +47,7 @@ export async function createSession(doc: ContractDocument): Promise<ReviewSessio
   if (sql) {
     await sql`
       INSERT INTO veto_sessions (id, document, session, updated_at)
-      VALUES (${doc.id}, ${JSON.stringify(doc)}, ${JSON.stringify(session)}, NOW())
+      VALUES (${doc.id}, ${sql.json(doc)}, ${sql.json(session)}, NOW())
       ON CONFLICT (id) DO UPDATE SET document = EXCLUDED.document, session = EXCLUDED.session, updated_at = NOW()
     `;
   }
@@ -58,7 +59,8 @@ export async function getSession(id: string): Promise<ReviewSession | undefined>
   if (!sql) return localSessions.get(id);
   const rows = await sql`SELECT session FROM veto_sessions WHERE id = ${id}`;
   if (!rows.length || !rows[0].session) return undefined;
-  const session = rows[0].session as ReviewSession;
+  const raw = rows[0].session;
+  const session = (typeof raw === 'string' ? JSON.parse(raw) : raw) as ReviewSession;
   localSessions.set(id, session);
   return session;
 }
@@ -70,7 +72,7 @@ export async function updateSession(id: string, patch: Partial<ReviewSession>): 
   localSessions.set(id, next);
   const sql = await ensureSchema();
   if (sql) {
-    await sql`UPDATE veto_sessions SET session = ${JSON.stringify(next)}, updated_at = NOW() WHERE id = ${id}`;
+    await sql`UPDATE veto_sessions SET session = ${sql.json(next)}, updated_at = NOW() WHERE id = ${id}`;
   }
   return next;
 }
