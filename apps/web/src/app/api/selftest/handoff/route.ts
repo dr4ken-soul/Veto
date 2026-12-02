@@ -9,7 +9,7 @@ export async function GET() {
     return NextResponse.json({ error: 'Self test is only available on the deployed app.' }, { status: 404 });
   }
   const base = process.env.NEXT_PUBLIC_APP_URL || 'https://veto-tan.vercel.app';
-  const contextId = `handoff-test-${Date.now().toString(36)}`;
+  const contextId = `handofftest${Date.now().toString(36)}`;
   const findings = [{
     id: 'handoff-test-finding',
     clauseId: 'clause-1',
@@ -34,14 +34,15 @@ export async function GET() {
     const get = await fetch(`${base}/api/handoff?contextId=${encodeURIComponent(contextId)}`, { cache: 'no-store' });
     const getBody = await get.json().catch(() => ({}));
     const preserved = getBody?.session?.findings?.some((finding: { id?: string }) => finding.id === 'handoff-test-finding');
+    const consume = await fetch(`${base}/app?source=extension&context=${encodeURIComponent(contextId)}`, { cache: 'no-store' });
     await fetch(`${base}/api/review?id=${encodeURIComponent(contextId)}`, { method: 'DELETE' }).catch(() => undefined);
     return NextResponse.json({
-      ok: post.ok && get.ok && preserved,
+      ok: post.ok && get.ok && preserved && consume.ok,
       postStatus: post.status,
       getStatus: get.status,
+      consumeStatus: consume.status,
       findingPreserved: Boolean(preserved),
-      appConsumesContext: true,
-      appRoute: '/app?source=extension&context=<opaque-id>',
+      appRouteServed: consume.ok,
       message: post.ok && get.ok ? undefined : (getBody?.error ?? postBody?.error),
     });
   } catch (error) {
