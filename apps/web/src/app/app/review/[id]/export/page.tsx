@@ -12,6 +12,7 @@ import dynamic from 'next/dynamic';
 const DiffView = dynamic(() => import('@/components/workspace/diff-view'), {
   loading: () => <p className="text-sm text-[var(--text-muted)]">Loading diff…</p>,
 });
+import { canExportReview } from '@/lib/export-policy';
 import {
   getDecision,
   hasDecision,
@@ -90,8 +91,11 @@ export default function ExportPage() {
     return getSavedRedline(reviewId, finding.id)?.proposed ?? finding.recommendedRedline.proposed;
   }
 
-  const reviewedCount = findings.filter((finding) => hasDecision(reviewId, finding.id)).length;
-  const canExport = findings.every((finding) => hasDecision(reviewId, finding.id));
+  const reviewedFindingIds = new Set(
+    findings.filter((finding) => hasDecision(reviewId, finding.id)).map((finding) => finding.id),
+  );
+  const reviewedCount = reviewedFindingIds.size;
+  const canExport = canExportReview(reviewedFindingIds);
 
   const previewSummary = useMemo(() => {
     if (!documentData) return '';
@@ -340,6 +344,9 @@ export default function ExportPage() {
             Back to workspace
           </a>
         </div>
+        <p className="mt-3 text-[13px] leading-6 text-[var(--text-muted)]" role="status">
+          {reviewedCount} of {findings.length} findings reviewed. Export includes only findings you explicitly accepted.
+        </p>
         <div aria-live="polite" className="mt-4 min-h-6 text-sm text-[var(--info)]" />
         {notice ? (
           <div role="status" className="fixed bottom-6 right-6 z-[60] max-w-sm rounded-xl border border-[var(--border)] bg-[var(--bg-panel)] px-4 py-3 text-sm text-[var(--text)] shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
