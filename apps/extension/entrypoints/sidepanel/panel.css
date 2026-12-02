@@ -236,6 +236,15 @@ body {
   outline-offset: 2px;
 }
 
+/* Keep the pointer affordance consistent for every enabled extension control. */
+:where(button, summary, a[href]) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
 .btn--primary:focus-visible {
   outline-color: var(--veto-text);
 }
