@@ -391,31 +391,31 @@ export default function ExportPage() {
                         type="button"
                         aria-pressed={decision === 'accepted'}
                         onClick={() => choose(finding.id, 'accepted')}
-                        className={`rounded-full border px-4 py-2 text-[13px] ${
+                        className={`decision-button rounded-full border px-4 py-2 text-[13px] ${
                           decision === 'accepted'
                             ? 'border-[var(--success)] bg-[rgba(127,181,138,0.14)] text-[var(--success)]'
                             : 'border-[var(--border)] text-[var(--text-muted)]'
                         }`}
                       >
-                        Accept
+                        {decision === 'accepted' ? 'Accepted ✓' : 'Accept'}
                       </button>
                       <button
                         type="button"
                         aria-pressed={decision === 'rejected'}
                         onClick={() => choose(finding.id, 'rejected')}
-                        className={`rounded-full border px-4 py-2 text-[13px] ${
+                        className={`decision-button rounded-full border px-4 py-2 text-[13px] ${
                           decision === 'rejected'
                             ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--text)]'
                             : 'border-[var(--border)] text-[var(--text-muted)]'
                         }`}
                       >
-                        Reject
+                        {decision === 'rejected' ? 'Rejected ✓' : 'Reject'}
                       </button>
                     </div>
                   </div>
 
                   <p className="font-mono-data mt-6 text-[11px] uppercase tracking-[0.14em] text-[var(--text-dim)]">
-                    Reviewer decision: {decision === 'accepted' ? 'Accepted' : 'Rejected'}
+                    Reviewer decision: {decision === 'accepted' ? 'Accepted' : decision === 'rejected' ? 'Rejected' : 'Not reviewed'}
                   </p>
 
                   <div className="mt-5 grid min-w-0 gap-5 lg:grid-cols-2">

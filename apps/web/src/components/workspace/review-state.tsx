@@ -1,7 +1,7 @@
 'use client';
 
 import type { ContractDocument } from '@veto/shared';
-import { SAMPLE_TEXT } from '@/lib/sample';
+import { SAMPLE_TEXT } from '../../lib/sample';
 
 /**
  * In-memory review UI state. Nothing here is written to persistent
@@ -39,8 +39,8 @@ export function saveRedline(reviewId: string, findingId: string, proposed: strin
   stateFor(reviewId).redlines.set(findingId, { proposed, edited: true });
 }
 
-export function getDecision(reviewId: string, findingId: string): RedlineDecision {
-  return stateFor(reviewId).decisions.get(findingId) ?? 'accepted';
+export function getDecision(reviewId: string, findingId: string): RedlineDecision | undefined {
+  return stateFor(reviewId).decisions.get(findingId);
 }
 
 export function hasDecision(reviewId: string, findingId: string): boolean {
