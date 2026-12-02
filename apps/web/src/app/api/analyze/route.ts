@@ -3,7 +3,7 @@ import type { ClauseFinding, ContractDocument, ReviewSession } from '@veto/share
 import { analyseClause, AiNotConfiguredError, redact } from '@/lib/ai';
 import { findReferences } from '@/lib/references';
 import { sampleContract } from '@/lib/sample';
-import { getDocument, getSession, putDocument, updateSession } from '@/lib/store';
+import { createSession, getDocument, getSession, putDocument, updateSession } from '@/lib/store';
 
 export const runtime = 'nodejs';
 export const preferredRegion = 'iad1';
@@ -60,6 +60,10 @@ export async function POST(request: Request) {
     };
     if (isSample) {
       try {
+        // The deterministic sample is rebuilt per request, so persist the
+        // completed finding explicitly for the export screen to retrieve.
+        await putDocument(document);
+        await createSession(document);
         await updateSession(reviewId, { status: 'complete', findings: next.findings, selectedClauseId: clauseId });
       } catch {
         // Findings still return in the response; persistence is best-effort.

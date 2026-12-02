@@ -1,6 +1,6 @@
 /** Live scan: reads the active page and runs the same AI route the web app uses. */
 
-import type { ClauseFinding } from '@veto/shared';
+import type { ClauseBlock, ClauseFinding } from '@veto/shared';
 import { browser } from 'wxt/browser';
 import { getWebBaseUrl } from './handoff';
 
@@ -42,7 +42,7 @@ export async function liveScan(contextId: string, pageLabel: string, onProgress:
     throw new Error(payload?.error ?? 'The contract could not be loaded. Paste it into the web app instead.');
   }
   const review = await reviewResponse.json();
-  const clauses = (review?.document?.clauses ?? []).slice(0, 4) as { id: string }[];
+  const clauses = (review?.document?.clauses ?? []).slice(0, 4) as ClauseBlock[];
   const reviewId = String(review?.document?.id ?? '');
   if (!clauses.length || !reviewId) throw new ScanUnsupportedError();
 
@@ -67,7 +67,7 @@ export async function liveScan(contextId: string, pageLabel: string, onProgress:
     method: 'POST',
     signal,
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ contextId, findings, documentName: `${pageLabel} page` }),
+    body: JSON.stringify({ contextId, findings, clauses, documentName: `${pageLabel} page` }),
   });
   if (!handoff.ok) throw new Error('The web workspace could not receive the findings. Try again.');
   onProgress(100);

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import type { ClauseFinding } from '@veto/shared';
+import type { ClauseBlock, ClauseFinding } from '@veto/shared';
+import { createImportedReview } from '@/lib/imported-review';
 import { createSession, getDocument, getSession, putDocument, updateSession } from '@/lib/store';
 
 export const runtime = 'nodejs';
@@ -20,19 +21,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'A valid handoff id and findings are required.' }, { status: 400 });
     }
     const name = String(body.documentName ?? 'Extension review').slice(0, 120);
-    const document = {
-      id,
-      name,
-      type: 'txt' as const,
-      text: '',
-      clauses: [],
-      createdAt: new Date().toISOString(),
-      isSample: false,
-      storageMode: 'ephemeral' as const,
-    };
-    await putDocument(document);
-    await createSession(document);
-    await updateSession(id, { status: 'complete', findings: body.findings as ClauseFinding[] });
+    const clauses = Array.isArray(body.clauses) ? body.clauses as ClauseBlock[] : [];
+    const imported = createImportedReview(id, name, clauses, body.findings as ClauseFinding[]);
+    await putDocument(imported.document);
+    await createSession(imported.document);
+    await updateSession(id, imported.session);
     return NextResponse.json({ id, findings: body.findings.length });
   } catch {
     return NextResponse.json({ error: 'Handoff could not be created.' }, { status: 400 });
