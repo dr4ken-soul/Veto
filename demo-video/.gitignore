@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+.remotion/
+.browser/
+out/*
+!out/veto-demo.mp4
+references/videos/
+references/analysis/
+research/
+*.log
+.DS_Store
+public/audio/final-mix.wav
+public/audio/sound-effects.wav
+public/audio/voice-scenes/

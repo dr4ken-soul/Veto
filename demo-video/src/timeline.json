@@ -1,0 +1,260 @@
+{
+  "fps": 60,
+  "width": 1920,
+  "height": 1080,
+  "durationInFrames": 8940,
+  "durationSeconds": 149.0,
+  "scenes": [
+    {
+      "id": "hook",
+      "title": "A harder question",
+      "visual": "Editorial opening claim, then the live web workspace",
+      "narration": "Most contract tools can tell you what a clause says. Veto asks a harder question: what could it cost you, and how should you respond?",
+      "voice_file": "audio/voice-raw/01-hook.wav",
+      "voice_duration": 7.14,
+      "startFrame": 0,
+      "durationInFrames": 602,
+      "voiceDelayFrames": 18,
+      "caption": "A summary is not a stress test.",
+      "clips": [],
+      "zoomStart": 1.015,
+      "zoomEnd": 1.045
+    },
+    {
+      "id": "stress-test",
+      "title": "Run the adversarial stress test",
+      "visual": "Select Clause 4 in the sample NDA and run the live analysis",
+      "narration": "Veto is an adversarial contract review workspace for freelancers, small teams and founders. Open the sample NDA, select a clause, and run a live stress test.",
+      "voice_file": "audio/voice-raw/02-stress-test.wav",
+      "voice_duration": 10.007,
+      "startFrame": 602,
+      "durationInFrames": 780,
+      "voiceDelayFrames": 18,
+      "caption": "Select a clause. Run the stress test.",
+      "clips": [
+        {
+          "file": "footage/01-veto-web-review-redline-export.mp4",
+          "trimStart": 12,
+          "trimEnd": 26,
+          "playbackRate": 1.1,
+          "cropLeft": 245
+        }
+      ],
+      "zoomStart": 1.015,
+      "zoomEnd": 1.045
+    },
+    {
+      "id": "lenses",
+      "title": "Two lenses, one synthesis",
+      "visual": "High-risk result, Your position, Counterparty lens and Synthesis",
+      "narration": "The analysis argues from both sides. Your position exposes the risk. The counterparty lens explains what the other side needs. Synthesis brings the two together, with severity and confidence kept visible.",
+      "voice_file": "audio/voice-raw/03-lenses.wav",
+      "voice_duration": 13.408,
+      "startFrame": 1382,
+      "durationInFrames": 984,
+      "voiceDelayFrames": 18,
+      "caption": "Two lenses. One grounded synthesis.",
+      "clips": [
+        {
+          "file": "footage/01-veto-web-review-redline-export.mp4",
+          "trimStart": 26,
+          "trimEnd": 42,
+          "playbackRate": 1.0,
+          "cropLeft": 245
+        }
+      ],
+      "zoomStart": 1.015,
+      "zoomEnd": 1.045
+    },
+    {
+      "id": "provenance",
+      "title": "Grounded in the clause",
+      "visual": "Provenance section and exact contract spans",
+      "narration": "Every finding stays attached to evidence. Provenance shows the exact contract language behind the analysis, while optional reference results are checked before they can appear.",
+      "voice_file": "audio/voice-raw/04-provenance.wav",
+      "voice_duration": 8.521,
+      "startFrame": 2366,
+      "durationInFrames": 691,
+      "voiceDelayFrames": 18,
+      "caption": "Provenance grounds every finding.",
+      "clips": [
+        {
+          "file": "footage/01-veto-web-review-redline-export.mp4",
+          "trimStart": 37,
+          "trimEnd": 48,
+          "playbackRate": 1.0,
+          "cropLeft": 245
+        }
+      ],
+      "zoomStart": 1.015,
+      "zoomEnd": 1.045
+    },
+    {
+      "id": "redline",
+      "title": "From analysis to alternative language",
+      "visual": "Original clause, proposed redline and rationale",
+      "narration": "Veto then turns the analysis into action. The proposed redline offers concrete alternative language. You can edit the draft, compare it with the original, and decide whether it belongs in your review.",
+      "voice_file": "audio/voice-raw/05-redline.wav",
+      "voice_duration": 11.284,
+      "startFrame": 3057,
+      "durationInFrames": 857,
+      "voiceDelayFrames": 18,
+      "caption": "A concrete alternative, ready for review.",
+      "clips": [
+        {
+          "file": "footage/01-veto-web-review-redline-export.mp4",
+          "trimStart": 45,
+          "trimEnd": 56,
+          "playbackRate": 0.8,
+          "cropLeft": 245
+        }
+      ],
+      "zoomStart": 1.015,
+      "zoomEnd": 1.045
+    },
+    {
+      "id": "export",
+      "title": "The reviewer decides",
+      "visual": "Accept the redline and export Markdown",
+      "narration": "Nothing is accepted for you. Review the change, accept or reject it, then export the result. The redline you approve is the redline that goes into the export.",
+      "voice_file": "audio/voice-raw/06-export.wav",
+      "voice_duration": 9.345,
+      "startFrame": 3914,
+      "durationInFrames": 741,
+      "voiceDelayFrames": 18,
+      "caption": "Review. Accept. Export.",
+      "clips": [
+        {
+          "file": "footage/01-veto-web-review-redline-export.mp4",
+          "trimStart": 56,
+          "trimEnd": 76,
+          "playbackRate": 1.65,
+          "cropLeft": 245
+        }
+      ],
+      "zoomStart": 1.015,
+      "zoomEnd": 1.025
+    },
+    {
+      "id": "extension-scan",
+      "title": "Review beside the contract",
+      "visual": "Open the Veto side panel and scan the contract",
+      "narration": "The same workflow travels with the Chrome extension. Scan a contract beside the page you are reading, and Veto returns a focused set of findings.",
+      "voice_file": "audio/voice-raw/07-extension-scan.wav",
+      "voice_duration": 8.486,
+      "startFrame": 4655,
+      "durationInFrames": 749,
+      "voiceDelayFrames": 18,
+      "caption": "One scan. Four findings.",
+      "clips": [
+        {
+          "file": "footage/02-veto-extension-scan-handoff.mp4",
+          "trimStart": 4,
+          "trimEnd": 27,
+          "playbackRate": 1.85
+        }
+      ],
+      "zoomStart": 1.015,
+      "zoomEnd": 1.045
+    },
+    {
+      "id": "extension-detail",
+      "title": "Inspect the finding",
+      "visual": "Four findings, selected finding detail and provenance",
+      "narration": "Open a finding to inspect both lenses, the synthesis and its provenance. This is the same Term and Survival clause, viewed as an adversarial finding rather than another block of text.",
+      "voice_file": "audio/voice-raw/08-extension-detail.wav",
+      "voice_duration": 10.773,
+      "startFrame": 5404,
+      "durationInFrames": 886,
+      "voiceDelayFrames": 18,
+      "caption": "The clause, challenged from both sides.",
+      "clips": [
+        {
+          "file": "footage/02-veto-extension-scan-handoff.mp4",
+          "trimStart": 27,
+          "trimEnd": 35,
+          "playbackRate": 1.0
+        },
+        {
+          "file": "footage/02-veto-extension-scan-handoff.mp4",
+          "trimStart": 43,
+          "trimEnd": 58,
+          "playbackRate": 2.35
+        }
+      ],
+      "zoomStart": 1.015,
+      "zoomEnd": 1.045
+    },
+    {
+      "id": "handoff",
+      "title": "Open in Veto",
+      "visual": "Open in Veto opens a new tab with the populated review workspace",
+      "narration": "Open in Veto carries the scan into the full workspace. The clauses and findings arrive together, so you can move from a quick browser review to a detailed redline without starting again.",
+      "voice_file": "audio/voice-raw/09-handoff.wav",
+      "voice_duration": 9.961,
+      "startFrame": 6290,
+      "durationInFrames": 898,
+      "voiceDelayFrames": 18,
+      "caption": "Clauses and findings arrive together.",
+      "clips": [
+        {
+          "file": "footage/02-veto-extension-scan-handoff.mp4",
+          "trimStart": 73,
+          "trimEnd": 89,
+          "playbackRate": 4.0
+        },
+        {
+          "file": "footage/02-veto-extension-scan-handoff.mp4",
+          "trimStart": 89,
+          "trimEnd": 108,
+          "playbackRate": 1.75
+        }
+      ],
+      "zoomStart": 1.015,
+      "zoomEnd": 1.025
+    },
+    {
+      "id": "technology",
+      "title": "A shared, privacy-safe system",
+      "visual": "Transferred workspace, findings and redline export",
+      "narration": "Under the hood, Next.js and the MV3 extension share live Groq analysis, grounded provenance and a privacy-safe handoff. Clause text is sent to the configured AI and optional reference provider when you run a stress test, with redaction and explicit export controls.",
+      "voice_file": "audio/voice-raw/10-technology.wav",
+      "voice_duration": 14.767,
+      "startFrame": 7188,
+      "durationInFrames": 1023,
+      "voiceDelayFrames": 18,
+      "caption": "Live AI. Grounded evidence. Privacy controls.",
+      "clips": [
+        {
+          "file": "footage/02-veto-extension-scan-handoff.mp4",
+          "trimStart": 108,
+          "trimEnd": 134,
+          "playbackRate": 2.0
+        },
+        {
+          "file": "footage/02-veto-extension-scan-handoff.mp4",
+          "trimStart": 165,
+          "trimEnd": 177,
+          "playbackRate": 3.0
+        }
+      ],
+      "zoomStart": 1.015,
+      "zoomEnd": 1.045
+    },
+    {
+      "id": "close",
+      "title": "Review before you sign",
+      "visual": "Veto wordmark, product URL, safeguards and music credit",
+      "narration": "Veto does not replace legal advice. It helps you challenge the clause, understand the trade-off and review the change before you sign.",
+      "voice_file": "audio/voice-raw/11-close.wav",
+      "voice_duration": 7.151,
+      "startFrame": 8211,
+      "durationInFrames": 729,
+      "voiceDelayFrames": 30,
+      "caption": "Stress-test every clause before you sign.",
+      "clips": [],
+      "zoomStart": 1.015,
+      "zoomEnd": 1.045
+    }
+  ]
+}

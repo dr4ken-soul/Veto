@@ -1,0 +1,69 @@
+[
+  {
+    "id": "hook",
+    "title": "A harder question",
+    "visual": "Editorial opening claim, then the live web workspace",
+    "narration": "Most contract tools can tell you what a clause says. Veto asks a harder question: what could it cost you, and how should you respond?"
+  },
+  {
+    "id": "stress-test",
+    "title": "Run the adversarial stress test",
+    "visual": "Select Clause 4 in the sample NDA and run the live analysis",
+    "narration": "Veto is an adversarial contract review workspace for freelancers, small teams and founders. Open the sample NDA, select a clause, and run a live stress test."
+  },
+  {
+    "id": "lenses",
+    "title": "Two lenses, one synthesis",
+    "visual": "High-risk result, Your position, Counterparty lens and Synthesis",
+    "narration": "The analysis argues from both sides. Your position exposes the risk. The counterparty lens explains what the other side needs. Synthesis brings the two together, with severity and confidence kept visible."
+  },
+  {
+    "id": "provenance",
+    "title": "Grounded in the clause",
+    "visual": "Provenance section and exact contract spans",
+    "narration": "Every finding stays attached to evidence. Provenance shows the exact contract language behind the analysis, while optional reference results are checked before they can appear."
+  },
+  {
+    "id": "redline",
+    "title": "From analysis to alternative language",
+    "visual": "Original clause, proposed redline and rationale",
+    "narration": "Veto then turns the analysis into action. The proposed redline offers concrete alternative language. You can edit the draft, compare it with the original, and decide whether it belongs in your review."
+  },
+  {
+    "id": "export",
+    "title": "The reviewer decides",
+    "visual": "Accept the redline and export Markdown",
+    "narration": "Nothing is accepted for you. Review the change, accept or reject it, then export the result. The redline you approve is the redline that goes into the export."
+  },
+  {
+    "id": "extension-scan",
+    "title": "Review beside the contract",
+    "visual": "Open the Veto side panel and scan the contract",
+    "narration": "The same workflow travels with the Chrome extension. Scan a contract beside the page you are reading, and Veto returns a focused set of findings."
+  },
+  {
+    "id": "extension-detail",
+    "title": "Inspect the finding",
+    "visual": "Four findings, selected finding detail and provenance",
+    "narration": "Open a finding to inspect both lenses, the synthesis and its provenance. This is the same Term and Survival clause, viewed as an adversarial finding rather than another block of text."
+  },
+  {
+    "id": "handoff",
+    "title": "Open in Veto",
+    "visual": "Open in Veto opens a new tab with the populated review workspace",
+    "narration": "Open in Veto carries the scan into the full workspace. The clauses and findings arrive together, so you can move from a quick browser review to a detailed redline without starting again."
+  },
+  {
+    "id": "technology",
+    "title": "A shared, privacy-safe system",
+    "visual": "Transferred workspace, findings and redline export",
+    "narration": "Under the hood, Next.js and the MV3 extension share live Groq analysis, grounded provenance and a privacy-safe handoff. Clause text is sent to the configured AI and optional reference provider when you run a stress test, with redaction and explicit export controls.",
+    "spoken": "Under the hood, Next dot J S and the M V three extension share live Grok analysis, grounded provenance and a privacy-safe handoff. Clause text is sent to the configured A I and optional reference provider when you run a stress test, with redaction and explicit export controls."
+  },
+  {
+    "id": "close",
+    "title": "Review before you sign",
+    "visual": "Veto wordmark, product URL, safeguards and music credit",
+    "narration": "Veto does not replace legal advice. It helps you challenge the clause, understand the trade-off and review the change before you sign."
+  }
+]

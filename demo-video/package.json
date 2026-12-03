@@ -1,0 +1,19 @@
+{
+  "name": "veto-demo-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.tsx",
+    "render": "remotion render src/index.tsx VetoDemo out/veto-demo.mp4 --codec=h264 --crf=17 --pixel-format=yuv420p --browser-executable=.browser/chrome-headless-shell-linux64/chrome-headless-shell --offthreadvideo-cache-size-in-bytes=402653184",
+    "still": "remotion still src/index.tsx VetoDemo out/still.png --frame=0",
+    "voice": ".venv/bin/python scripts/generate_voice.py",
+    "audio": ".venv/bin/python scripts/mix_audio.py",
+    "storyboard": ".venv/bin/python scripts/write_storyboard.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548"
+  }
+}
