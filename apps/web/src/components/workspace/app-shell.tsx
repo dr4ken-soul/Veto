@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import BrandLogo from '@/components/brand-logo';
 
 type WorkspaceShellProps = {
   children: ReactNode;
@@ -19,8 +20,8 @@ export default function WorkspaceShell({ children, reviewId }: WorkspaceShellPro
       <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--bg)]">
         <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8 lg:px-12">
           <div className="flex items-center gap-4">
-            <a href="/" className="font-display rounded-md text-[22px] font-semibold tracking-[-0.04em]">
-              Veto
+            <a href="/" aria-label="Veto home" className="inline-flex items-center rounded-md">
+              <BrandLogo size={38} priority />
             </a>
             <span aria-hidden="true" className="h-5 w-px bg-[var(--border)]" />
             <span className="font-mono-data text-[11px] uppercase tracking-[0.18em] text-[var(--text-dim)]">

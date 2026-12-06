@@ -228,7 +228,7 @@ export default function Panel() {
     <div className="panel">
       <header className="panel-header">
         <div className="brand">
-          <span className="wordmark">Veto</span>
+          <img src="/logo.png" alt="" className="brand-mark" />
           <span className="demo-pill">Demo</span>
         </div>
         <p className="eyebrow">Adversarial contract review</p>

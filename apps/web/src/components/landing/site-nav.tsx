@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import BrandLogo from '@/components/brand-logo';
 
 const links = [
   { href: '#mechanism', label: 'Mechanism' },
@@ -89,8 +90,8 @@ export default function SiteNav() {
         aria-label="Primary"
         className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between md:h-20"
       >
-        <a href="/" className="font-display rounded-md text-2xl tracking-[-0.02em] text-[var(--text)] md:text-[28px]">
-          Veto
+        <a href="/" aria-label="Veto home" className="inline-flex items-center rounded-md">
+          <BrandLogo size={44} priority />
         </a>
 
         <ul className="hidden items-center gap-8 md:flex">
