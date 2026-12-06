@@ -86,12 +86,10 @@ body {
   gap: 8px;
 }
 
-.wordmark {
-  font-family: var(--veto-font-serif);
-  font-size: 26px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1;
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
 }
 
 .demo-pill {

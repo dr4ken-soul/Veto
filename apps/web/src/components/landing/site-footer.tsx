@@ -1,3 +1,5 @@
+import BrandLogo from '@/components/brand-logo';
+
 const links = [
   { href: '#mechanism', label: 'Mechanism' },
   { href: '#workspace', label: 'Workspace' },
@@ -10,7 +12,9 @@ export default function SiteFooter() {
     <footer className="mt-16 border-t border-white/10 bg-[var(--bg)] pt-8">
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
         <div className="min-w-0">
-          <p className="font-display text-xl font-semibold tracking-[-0.04em]">Veto</p>
+          <a href="/" aria-label="Veto home" className="inline-flex rounded-md">
+            <BrandLogo size={48} />
+          </a>
           <p className="font-mono-data mt-3 max-w-xl text-[11px] leading-6 text-[var(--text-dim)]">
             Not legal advice. You are responsible for reviewing changes before sharing or signing.
           </p>

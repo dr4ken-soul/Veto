@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { DISCLAIMER } from '@veto/shared';
 import { extractText, extensionOf, validateUpload, type UploadKind } from '@/lib/parsing';
 import { createReviewRequest, getRecentReviews, startSampleReview } from '@/components/workspace/review-state';
+import BrandLogo from '@/components/brand-logo';
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -137,8 +138,8 @@ export default function DashboardPage() {
       </a>
       <header className="sticky top-0 z-20 h-16 border-b border-white/10 bg-[#0B0D10]/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between gap-4 px-4 md:px-6 xl:px-8">
-          <a href="/" className="font-display rounded-md text-[22px] font-semibold tracking-[-0.04em]">
-            Veto
+          <a href="/" aria-label="Veto home" className="inline-flex items-center rounded-md">
+            <BrandLogo size={38} priority />
           </a>
           <div className="flex items-center gap-3">
             <span className="font-mono-data text-[11px] uppercase tracking-[0.18em] text-[var(--text-dim)]">
