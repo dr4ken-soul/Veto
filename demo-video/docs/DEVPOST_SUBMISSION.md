@@ -95,6 +95,10 @@ Final file: `demo-video/out/veto-demo.mp4`
 - Public hosting still required: Devpost only accepts YouTube, Vimeo or Youku links.
 - Upload this exact full-quality MP4 to YouTube or Vimeo, set it public, and paste the shareable URL into the Devpost video field.
 
+## Thumbnail
+
+`media/devpost-thumbnail.png` — 1200×800, 3:2, emblem-only branding.
+
 ## Screenshots
 
 1. `media/screenshots/landing page.png`
