@@ -16,8 +16,8 @@ motion = {
     'extension-scan': ('The side panel opens, scanning progresses and four findings arrive. Dead waiting time is compressed without hiding the state sequence.', 'Mono section rail and one caption: One scan. Four findings.', 'Locked wide frame to preserve the relationship between page and side panel.', 'Music rises slightly during scanning, then ducks for the findings narration.', 'The findings list becomes the selected finding detail.'),
     'extension-detail': ('The selected Term and Survival finding is inspected, including both lenses, synthesis and provenance.', 'One caption; the extension supplies all other text.', 'Locked camera with a gentle push on the selected finding.', 'No decorative effects over dense evidence.', 'The redline/footer area leads directly to Open in Veto.'),
     'handoff': ('Open in Veto launches a new tab. Loading is accelerated, then the populated workspace is held long enough to prove the transfer.', 'Handoff live stamp in vermilion, one caption confirming clauses and findings.', 'The loading transition moves quickly; the transferred workspace is locked and calm.', 'A riser into the new tab, followed by a clean arrival impact.', 'The populated workspace continues into the technical proof montage.'),
-    'technology': ('The transferred workspace, subsequent analysis and export demonstrate that the web and extension are parts of one working system.', 'One caption covering live AI, grounded evidence and privacy by default.', 'Two restrained proof shots, no new visual technique introduced late.', 'Music builds underneath the technical summary without masking product names.', 'A final cut to near-black and the closing wordmark.'),
-    'close': ('The Veto wordmark resolves last. The product URL, three safeguards and music credit follow in a measured stagger, then hold.', 'Serif wordmark at 128 px, mono tagline, small sans safeguards and credit.', 'Locked end card with a single drawing rule and subtle grain.', 'Narration closes the argument; the music resolves with a deliberate fade.', 'Final hold to the last frame.'),
+    'technology': ('The transferred workspace, subsequent analysis and export demonstrate that the web and extension are parts of one working system.', 'One caption covering live AI, grounded evidence and privacy by default.', 'Two restrained proof shots, no new visual technique introduced late.', 'Music builds underneath the technical summary without masking product names.', 'A final cut to near-black and the closing Veto emblem.'),
+    'close': ('The Veto emblem resolves last. The product URL, three safeguards and music credit follow in a measured stagger, then hold.', 'Emblem lockup, mono tagline, small sans safeguards and credit.', 'Locked end card with a single drawing rule and subtle grain.', 'Narration closes the argument; the music resolves with a deliberate fade.', 'Final hold to the last frame.'),
 }
 
 lines = [
@@ -66,7 +66,7 @@ lines += [
     '- No cropped or distorted type at final resolution.',
     '- No blank frames, unintended loading holds or browser clutter.',
     '- Narration remains intelligible over music, with no clipping.',
-    '- Veto is the only subject; the closing wordmark arrives last and holds.',
+    '- Veto is the only subject; the closing emblem arrives last and holds.',
 ]
 (ROOT / 'docs' / 'STORYBOARD.md').write_text('\n'.join(lines) + '\n')
 print(ROOT / 'docs' / 'STORYBOARD.md')

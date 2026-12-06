@@ -84,7 +84,7 @@ Next.js, React, TypeScript, Tailwind CSS, WXT, Groq, Tavily, Supabase, Vercel, R
 - Repository: https://github.com/dr4ken-soul/Veto
 - Demo video branch: https://github.com/dr4ken-soul/Veto/tree/demo-video
 - Demo MP4: https://github.com/dr4ken-soul/Veto/blob/demo-video/demo-video/out/veto-demo.mp4
-- Chrome extension release: https://github.com/dr4ken-soul/Veto/releases/tag/extension-v0.1.4
+- Chrome extension release: https://github.com/dr4ken-soul/Veto/releases/tag/extension-v0.1.5
 - Devpost: https://slayy-hacks.devpost.com/
 
 ## Demo video

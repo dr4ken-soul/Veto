@@ -83,7 +83,7 @@
   {
     "id": "close",
     "title": "Review before you sign",
-    "visual": "Veto wordmark, product URL, safeguards and music credit",
+    "visual": "Veto emblem, product URL, safeguards and music credit",
     "narration": "Veto does not replace legal advice. It helps you challenge the clause, understand the trade-off and review the change before you sign.",
     "voice_file": "audio/voice-raw/11-close.wav",
     "voice_duration": 7.151

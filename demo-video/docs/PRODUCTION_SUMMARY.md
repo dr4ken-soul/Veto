@@ -39,7 +39,7 @@ The final narration is original British-English copy based on the verified appli
 - Persistent section rail and caption plates.
 - Green Accepted stamp and vermilion Handoff live stamp.
 - Original grain and vignette at low opacity.
-- Closing Veto wordmark, URL, safeguards and music credit.
+- Closing Veto emblem, URL, safeguards and music credit.
 
 ## Voice and music
 
@@ -73,18 +73,18 @@ The complete master then rendered and encoded all 8,940 frames. The distribution
 ## Final output
 
 - `out/veto-demo.mp4`
-- 149.002-second container
+- 149.013-second container
 - 1920×1080, 60 FPS, H.264
 - AAC stereo, 48 kHz
-- 79.5 MB
-- SHA-256: `e755becb6abb3d057cd04a4f5d4e33ba1a77f8c2629abdd3fbca1c012715584f`
+- 75,406,513 bytes (75.4 MB)
+- SHA-256: `d6a543664b6dc5ec69aba8d960ee1af6d43781cdaa099dbea47ecf04db0cb66c`
 
 ## Verification
 
-The final MP4 passed a complete decode of all 8,940 frames, with no black or corrupt frames. It has a valid MP4 index, AAC stereo audio and the expected closing hold. The entire one-second sequence was OCR-reviewed. Final audio measures −15.8 LUFS integrated with a −0.4 dBFS true peak.
+The final MP4 passed a complete decode of all 8,940 frames, with no black or corrupt frames. It has a valid MP4 index, AAC stereo audio and the expected closing hold. The entire one-second sequence was OCR-reviewed. Final audio measures −15.8 LUFS integrated with a −0.6 dBFS true peak.
 
 Full evidence is in `VERIFICATION.md`. The hosted vision service was unavailable, so visual review used decode checks, full-resolution proof images, OCR and pixel/layout analysis. Audio was checked by transcription, timing, loudness and peak measurement rather than a human listening panel.
 
 ## Repository state
 
-Production is isolated on branch `demo-video`. The application and deployment were not changed. Nothing has been pushed or merged.
+Production is isolated on branch `demo-video`. The emblem branding update is included in both the application and the closing film frame.

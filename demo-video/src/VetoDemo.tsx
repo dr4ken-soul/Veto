@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Easing,
+  Img,
   OffthreadVideo,
   Sequence,
   interpolate,
@@ -172,7 +173,7 @@ const Hook: React.FC<{duration: number}> = ({duration}) => {
   );
 };
 
-const EndCard: React.FC = () => {
+export const EndCard: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const enter = spring({frame, fps, config: {damping: 18, stiffness: 120, mass: 1}});
@@ -181,7 +182,7 @@ const EndCard: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: BLACK, alignItems: 'center', justifyContent: 'center'}}>
       <div style={{textAlign: 'center', transform: `scale(${.95+enter*.05})`, opacity: enter}}>
-        <div style={{fontFamily: 'DejaVu Serif, Georgia, serif', fontSize: 132, color: CREAM, letterSpacing: '-.04em'}}>Veto</div>
+        <Img src={staticFile('logo.png')} style={{width: 230, height: 230, objectFit: 'contain'}} />
         <div style={{width: 440*enter, height: 3, backgroundColor: RED, margin: '20px auto 24px'}} />
         <div style={{fontFamily: 'DejaVu Sans Mono, monospace', fontSize: 19, color: RED, letterSpacing: '.22em'}}>REVIEW BEFORE YOU SIGN</div>
         <div style={{fontFamily: 'DejaVu Sans, sans-serif', fontSize: 25, color: MUTED, marginTop: 36, opacity: details}}>veto-tan.vercel.app</div>

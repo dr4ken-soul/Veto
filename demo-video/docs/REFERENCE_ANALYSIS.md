@@ -48,7 +48,7 @@ Builds a chronological evidence stack, quarantines adversarial content, requires
 
 Uses authentic problem artifacts, cumulative kinetic type, diagrammatic propagation and a strong light/dark inversion for the main product proof. Ends by resolving the opening question and holding the wordmark.
 
-**Applied to Veto:** the opening uses one controlled typographic claim and a real redline transformation; the closing resolves it with the Veto wordmark and URL.
+**Applied to Veto:** the opening uses one controlled typographic claim and a real redline transformation; the closing resolves it with the Veto emblem and URL.
 
 ### Ref 08 — Meros, 135.08s
 
@@ -63,7 +63,7 @@ Demonstrates one support case end to end, turns the resolution into a reviewed a
 3. One-line caption plates for technical output.
 4. Locked cameras and digital reframing instead of decorative movement.
 5. Hard chapter cuts and restrained colour semantics.
-6. A closing wordmark, concise promise and URL after the proof.
+6. A closing emblem, concise promise and URL after the proof.
 
 ## Techniques deliberately rejected
 

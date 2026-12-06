@@ -3,9 +3,9 @@
 ## Final deliverable
 
 - File: `out/veto-demo.mp4`
-- SHA-256: `e755becb6abb3d057cd04a4f5d4e33ba1a77f8c2629abdd3fbca1c012715584f`
-- Size: **79,494,059 bytes** (approximately 79.5 MB)
-- Container duration: **149.002 seconds**
+- SHA-256: `d6a543664b6dc5ec69aba8d960ee1af6d43781cdaa099dbea47ecf04db0cb66c`
+- Size: **75,406,513 bytes** (approximately 75.4 MB)
+- Container duration: **149.013 seconds**
 - Video: **H.264**, 1920×1080, 60 FPS, `yuv420p`
 - Audio: **AAC**, stereo, 48 kHz
 - Encoded frames: **8,940**
@@ -16,7 +16,7 @@ The final distribution MP4 was decoded twice with FFmpeg. The complete-frame pas
 
 ```json
 {
-  "duration_seconds": 149.002,
+  "duration_seconds": 149.013,
   "frame_count_decoded": 8940,
   "resolution": [1920, 1080],
   "fps": "60/1",
@@ -46,16 +46,16 @@ No black, partial or corrupt frames were found. The final file contains a valid 
 - Narration and final mix both measure **149.000 seconds** before AAC container rounding.
 - Final programme loudness: **−15.8 LUFS integrated**.
 - Loudness range: **6.5 LU**.
-- True peak after distribution encoding: **−0.4 dBFS**.
+- True peak after distribution encoding: **−0.6 dBFS**.
 - Music is ducked by the actual narration sidechain.
 - The closing music fades during the final five seconds.
 - Each narration chunk was generated with one Piper voice and checked by local speech-to-text transcription. The technology chunk was regenerated with clearer spoken phrasing for MV3 and AI.
 
 ## Source and application integrity
 
-- Work is isolated in `demo-video/`.
-- No application source, application package file, `.env` file or Vercel deployment was changed.
-- No push or merge has been performed.
+- The final 729-frame closing card was re-rendered with the supplied Veto emblem and replaced without changing the 149-second programme, narration or music.
+- The emblem branding is also applied to the web app, favicon and extension icons.
+- The demo source and distribution MP4 are committed on the `demo-video` branch.
 
 ## Review limitations
 

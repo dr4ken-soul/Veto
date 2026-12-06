@@ -135,14 +135,14 @@
 6. **Voice-over:** “Under the hood, Next.js and the MV3 extension share live Groq analysis, grounded provenance and a privacy-safe handoff. Clause text is sent to the configured AI and optional reference provider when you run a stress test, with redaction and explicit export controls.”
 7. **Audio:** Music builds underneath the technical summary without masking product names.
 8. **Timing:** 1023 frames; narration starts at frame 18 within the scene.
-9. **Transition:** A final cut to near-black and the closing wordmark.
+9. **Transition:** A final cut to near-black and the closing Veto emblem.
 
 ## 11. Review before you sign (136.85–149.00s)
 
 1. **Purpose:** Stress-test every clause before you sign.
-2. **Composition:** Veto wordmark, product URL, safeguards and music credit
-3. **Animation:** The Veto wordmark resolves last. The product URL, three safeguards and music credit follow in a measured stagger, then hold.
-4. **Typography:** Serif wordmark at 128 px, mono tagline, small sans safeguards and credit.
+2. **Composition:** Veto emblem, product URL, safeguards and music credit
+3. **Animation:** The Veto emblem resolves last. The product URL, three safeguards and music credit follow in a measured stagger, then hold.
+4. **Typography:** Emblem lockup, mono tagline, small sans safeguards and credit.
 5. **Camera:** Locked end card with a single drawing rule and subtle grain.
 6. **Voice-over:** “Veto does not replace legal advice. It helps you challenge the clause, understand the trade-off and review the change before you sign.”
 7. **Audio:** Narration closes the argument; the music resolves with a deliberate fade.
@@ -156,4 +156,4 @@
 - No cropped or distorted type at final resolution.
 - No blank frames, unintended loading holds or browser clutter.
 - Narration remains intelligible over music, with no clipping.
-- Veto is the only subject; the closing wordmark arrives last and holds.
+- Veto is the only subject; the closing emblem arrives last and holds.
