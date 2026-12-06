@@ -101,11 +101,13 @@ Final file: `demo-video/out/veto-demo.mp4`
 
 ## Screenshots
 
-1. `media/screenshots/landing page.png`
-2. `media/screenshots/workspace.png`
-3. `media/screenshots/provenance.png`
-4. `media/screenshots/export.png`
-5. `media/screenshots/extension.png`
+1. `media/devpost-gallery/01-workspace.png`
+2. `media/devpost-gallery/02-provenance.png`
+3. `media/devpost-gallery/03-export.png`
+4. `media/devpost-gallery/04-extension.png`
+5. `media/devpost-gallery/05-landing-page.png`
+
+Each gallery image is prepared at 1800×1200 in the recommended 3:2 ratio.
 
 ## Team details
 
